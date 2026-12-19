@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{padding-top:env(safe-area-inset-top,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>أتقن الأرقام الإنجليزية</title>
+
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* Layout: one RTL column, sticky tab bar, ledger-style number/word grids (LTR inside) */
+:root{--bg:#F1F5F7;--surface:#FFFFFF;--ink:#13202E;--muted:#586878;--line:#D3DCE3;--accent:#0B7A75;--accent-ink:#FFFFFF;--hi:#E0A100;--hi-bg:#FFF3D1;--good:#1E8E4E;--good-bg:#E3F5EA;--bad:#C23B3B;--bad-bg:#FBE6E6;--f-ar:'IBM Plex Sans Arabic',system-ui,'Segoe UI',Tahoma,sans-serif;--f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1822;--surface:#152331;--ink:#E7EEF4;--muted:#93A4B3;--line:#27384A;--accent:#4CC9C0;--accent-ink:#062826;--hi:#F2C14E;--hi-bg:#3A3115;--good:#5BD08A;--good-bg:#173626;--bad:#FF8A80;--bad-bg:#3E1D1F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1822;--surface:#152331;--ink:#E7EEF4;--muted:#93A4B3;--line:#27384A;--accent:#4CC9C0;--accent-ink:#062826;--hi:#F2C14E;--hi-bg:#3A3115;--good:#5BD08A;--good-bg:#173626;--bad:#FF8A80;--bad-bg:#3E1D1F;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.8 var(--f-ar);direction:rtl;padding-bottom:3rem}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+.wrap{max-width:920px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding-block:.55rem}
+.brand b{display:block;font-size:1.05rem;line-height:1.4}.brand span{font-size:.8rem;color:var(--muted)}
+#tabs{display:flex;gap:.25rem;overflow-x:auto;max-width:100%}
+#tabs a{padding:.4rem .9rem;border-radius:.5rem;color:var(--muted);text-decoration:none;font-weight:500;white-space:nowrap}
+#tabs a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+main{padding-block:1.5rem}
+h1{font-size:1.7rem;line-height:1.4;margin:0 0 .5rem;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.4;margin:0 0 .75rem;text-wrap:balance}
+h3{font-size:1.05rem;margin:1.5rem 0 .5rem}
+.lead{color:var(--muted);margin:0 0 1.25rem;max-width:65ch}
+.en{font-family:var(--f-mono);font-weight:500;direction:ltr;unicode-bidi:isolate;font-size:.95em}
+.lesson .en{cursor:pointer;border-bottom:1px dotted var(--accent)}
+.view[hidden],.lesson[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;direction:ltr}
+.cell{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;padding:.55rem .7rem;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;cursor:pointer;color:var(--ink);font:inherit;text-align:left;min-width:0}
+.cell:hover{border-color:var(--accent)}
+.cell .d{font:600 1.15rem/1.3 var(--f-mono);color:var(--accent)}
+.cell .w{font:500 .85rem/1.35 var(--f-mono);overflow-wrap:anywhere}
+.note{padding:.8rem 1rem;border-radius:.5rem;background:var(--surface);border:1px solid var(--line);margin:1rem 0}
+.note.hi{background:var(--hi-bg);border-color:var(--hi)}
+.tbl{overflow-x:auto;margin:.5rem 0 1rem}
+table{border-collapse:collapse;width:100%;background:var(--surface)}
+th,td{padding:.45rem .7rem;border:1px solid var(--line);text-align:start;vertical-align:top}
+th{background:var(--bg);font-size:.85rem;color:var(--muted);font-weight:500}
+ul,ol{padding-inline-start:1.3rem}li{margin:.3rem 0}
+.btn{font:500 1rem var(--f-ar);padding:.6rem 1.1rem;border-radius:.5rem;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:.4rem;overflow-x:auto;padding-bottom:.5rem;margin-bottom:1rem}
+.chip{flex:none;padding:.35rem .8rem;border-radius:2rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 .9rem var(--f-ar);cursor:pointer}
+.chip[aria-current="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.done::after{content:" ✓";color:var(--good)}
+.pager{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem}
+.tool{padding:1rem;background:var(--surface);border:1px solid var(--line);border-radius:.6rem;margin:1rem 0}
+.tool input,.qin{width:100%;font:500 1.2rem var(--f-mono);direction:ltr;padding:.65rem .8rem;border-radius:.5rem;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.out{font:500 1.1rem/1.6 var(--f-mono);direction:ltr;text-align:left;margin-top:.7rem;overflow-wrap:anywhere}
+.dgroup{margin-bottom:1.5rem}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.5rem}
+.drill{display:flex;flex-direction:column;gap:.3rem;text-align:start;padding:.7rem .9rem;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.drill:hover{border-color:var(--accent)}
+.drill small{color:var(--muted)}
+.meter{height:.45rem;background:var(--line);border-radius:1rem;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.meter.ok i{background:var(--good)}
+.quiz{background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.25rem}
+.qhead{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem;color:var(--muted);margin-bottom:.5rem}
+.qprompt{font-weight:500;margin:1rem 0 .25rem}
+.qbig{font:600 clamp(1.5rem,6vw,2.3rem)/1.35 var(--f-mono);direction:ltr;text-align:center;margin:.75rem 0;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.5rem;direction:ltr;margin:.75rem 0}
+.opt{padding:.7rem .9rem;border-radius:.5rem;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 1rem var(--f-mono);text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.fb{margin-top:1rem;padding:.8rem 1rem;border-radius:.5rem;border:1px solid}
+.fb.ok{background:var(--good-bg);border-color:var(--good)}.fb.no{background:var(--bad-bg);border-color:var(--bad)}
+.plan{list-style:none;padding:0;margin:0 0 1.5rem}
+.plan li{display:flex;gap:.7rem;align-items:flex-start;padding:.6rem .8rem;background:var(--surface);border:1px solid var(--line);border-radius:.5rem;margin:.4rem 0}
+.plan input{margin-top:.55rem;width:1.15rem;height:1.15rem;accent-color:var(--accent)}
+.plan time{font:600 .9rem var(--f-ar);color:var(--accent);display:block}
+.plan .done{text-decoration:line-through;color:var(--muted)}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) 3.2rem;gap:.2rem .7rem;align-items:center;margin:.3rem 0}
+.stat span{font-size:.9rem}.stat b{font:600 .9rem var(--f-mono);direction:ltr}
+.stat .meter{grid-column:1 / -1}
+@media (prefers-reduced-motion:no-preference){.meter i{transition:width .3s}}
+</style>
+</head>
+<body>
+<div lang="ar" dir="rtl">
+<header class="top"><div class="wrap bar">
+<div class="brand"><b>أتقن الأرقام الإنجليزية</b><span>من الصفر إلى المليارات وكل ما يتعلق بها</span></div>
+<nav id="tabs" aria-label="الأقسام"><a href="#plan">الخطة</a><a href="#learn">الدروس</a><a href="#drill">التمارين</a><a href="#exam">الاختبار</a></nav>
+</div></header>
+<main class="wrap">
+
+<section id="v-plan" class="view" hidden>
+<h1>خطة التعلم</h1>
+<p class="lead">سبعة عشر درساً، أربعة وثلاثون تمريناً، واختباران من أربعين سؤالاً لكل منهما. تقدّم بالترتيب، وضع علامة على كل خطوة تنتهي منها. الهدف: 90% أو أكثر في كل تمرين ثم في الاختبار.</p>
+<ol class="plan" id="planList"></ol>
+<h2>مستواك الآن</h2>
+<div id="progress"></div>
+<p class="lead">إذا لم تسمع الصوت عند الضغط على رقم، جرّب متصفحاً آخر أو ارفع صوت الجهاز. التمارين تعمل دون صوت أيضاً.</p>
+</section>
+
+<section id="v-learn" class="view" hidden>
+<div class="chips" id="lessonNav" role="tablist"></div>
+
+<article class="lesson" id="L1" hidden data-title="0 – 20">
+<h2>الدرس 1 · الأرقام من 0 إلى 20</h2>
+<p>هذا الأساس، احفظه كاملاً. اضغط على أي بطاقة لتسمع النطق.</p>
+<div class="grid" data-render="range" data-a="0" data-b="20"></div>
+<div class="note hi"><b>أهم فخ في الأرقام:</b> <span class="en">13</span> و<span class="en">30</span> يتشابهان في السمع. في أرقام الـ <span class="en">-teen</span> يقع التشديد على آخر الكلمة: <span class="en">thir-TEEN</span>. وفي أرقام الـ <span class="en">-ty</span> يقع على أولها: <span class="en">THIR-ty</span>. الأمر نفسه مع 14/40 و15/50 حتى 19/90.</div>
+<h3>للصفر عدة أسماء</h3>
+<ul>
+<li><span class="en">zero</span>: الاسم العام، وللحرارة والحسابات.</li>
+<li><span class="en">oh</span> (مثل حرف O): في أرقام الهاتف والغرف والسنوات. الغرفة 305 تُقرأ <span class="en">three oh five</span>.</li>
+<li><span class="en">nil</span>: نتائج المباريات البريطانية. النتيجة 2-0 تُقرأ <span class="en">two nil</span>.</li>
+<li><span class="en">love</span>: في التنس.</li>
+</ul>
+<h3>إملاء يحتاج انتباه</h3>
+<ul>
+<li><span class="en">thirteen</span> و<span class="en">fifteen</span>: تتغير بداية الكلمة (thir، fif)، وليس threeteen ولا fiveteen.</li>
+<li><span class="en">eight</span> و<span class="en">eighteen</span>: حرف t واحد فقط في eighteen.</li>
+<li><span class="en">twelve</span> و<span class="en">eleven</span>: لا ينتهيان بـ teen.</li>
+</ul>
+</article>
+
+<article class="lesson" id="L2" hidden data-title="20 – 99">
+<h2>الدرس 2 · العشرات من 20 إلى 99</h2>
+<div class="grid" data-render="list" data-nums="20,30,40,50,60,70,80,90"></div>
+<div class="note"><b>القاعدة:</b> العشرات أولاً ثم شرطة ثم الآحاد: <span class="en">twenty-one</span>، <span class="en">fifty-seven</span>، <span class="en">ninety-nine</span>. الترتيب هنا من اليسار: العشرات قبل الآحاد، عكس العربية (واحد وعشرون).</div>
+<h3>جدول العشرات التي تُخلط</h3>
+<p>اضغط على كل زوج وانتبه لموضع التشديد.</p>
+<div class="grid" data-render="pairs"></div>
+<h3>إملاء العشرات</h3>
+<ul>
+<li><span class="en">forty</span> بلا حرف u. الخطأ الأشهر: fourty.</li>
+<li><span class="en">fifty</span> و<span class="en">fifteen</span> يبدآن بـ fif، وليس five.</li>
+<li><span class="en">eighty</span>: حرف t واحد، وفيه gh صامتة.</li>
+<li><span class="en">ninety</span>: فيها e، بخلاف <span class="en">ninth</span> التي تحذف e.</li>
+</ul>
+<h3>الأرقام من 21 إلى 99 للتدرب السريع</h3>
+<div class="grid" data-render="range" data-a="21" data-b="59"></div>
+<p class="lead" style="margin-top:.75rem">المزيد في المحوّل داخل الدرس 3: اكتب أي رقم وسترى طريقة قراءته.</p>
+</article>
+
+<article class="lesson" id="L3" hidden data-title="مئات وآلاف وملايين">
+<h2>الدرس 3 · المئات والآلاف والملايين</h2>
+<div class="grid" data-render="list" data-nums="100,1000,10000,100000,1000000,1000000000,1000000000000"></div>
+<h3>مثال كامل من اليسار إلى اليمين</h3>
+<div class="note"><div class="en" style="font-size:1.1rem;margin-bottom:.5rem">123,456,789</div>
+<span class="en">one hundred and twenty-three <b>million</b>, four hundred and fifty-six <b>thousand</b>, seven hundred and eighty-nine</span></div>
+<h3>القواعد</h3>
+<ol>
+<li>نقسم الرقم إلى مجموعات من ثلاثة أرقام (الفاصلة تفصل بينها)، ونقرأ كل مجموعة ثم نذكر اسمها: <span class="en">thousand</span>، <span class="en">million</span>، <span class="en">billion</span>.</li>
+<li>الكلمات <span class="en">hundred</span> و<span class="en">thousand</span> و<span class="en">million</span> لا تأخذ s بعد رقم: <span class="en">two hundred</span>، <span class="en">five thousand</span>، <span class="en">three million</span>.</li>
+<li>تأخذ s وof عندما يكون العدد غير محدد: <span class="en">hundreds of people</span> (مئات الناس).</li>
+<li>كلمة <span class="en">and</span> تأتي بعد hundred في البريطانية: <span class="en">101 = one hundred and one</span>. الأمريكية تحذفها غالباً: <span class="en">one hundred one</span>. التمارين تقبل الاثنتين.</li>
+<li><span class="en">a hundred</span> و<span class="en">one hundred</span> بمعنى واحد. وفي الحديث عن الأسعار يقولون <span class="en">1,100 = eleven hundred</span> أحياناً.</li>
+<li>الفاصلة للآلاف والنقطة للكسور: <span class="en">1,000.5</span>. بعض الدول تعكس ذلك، فانتبه عند قراءة وثائق أجنبية.</li>
+<li><span class="en">billion</span> = ألف مليون (10<sup>9</sup>). <span class="en">trillion</span> = ألف مليار (10<sup>12</sup>).</li>
+</ol>
+<div class="tool">
+<label for="cv"><b>محوّل الأرقام</b>: اكتب أي رقم من 0 إلى 999,999,999,999</label>
+<input id="cv" inputmode="numeric" autocomplete="off" dir="ltr" value="2026">
+<div class="out" id="cvOut"></div>
+<div class="row" style="margin-top:.6rem"><button class="btn ghost" id="cvSay" type="button">استمع</button></div>
+</div>
+</article>
+
+<article class="lesson" id="L4" hidden data-title="الأرقام الترتيبية">
+<h2>الدرس 4 · الأرقام الترتيبية</h2>
+<p>الترتيبي يعبّر عن المرتبة: الأول، الثاني، الثالث. نستعمله في التواريخ والطوابق والمراكز.</p>
+<div class="grid" data-render="ord" data-a="1" data-b="31"></div>
+<h3>كيف نصنعه</h3>
+<ul>
+<li>ثلاثة شواذ: <span class="en">first</span>، <span class="en">second</span>، <span class="en">third</span>.</li>
+<li>الباقي غالباً رقم + <span class="en">th</span>: <span class="en">fourth</span>، <span class="en">sixth</span>، <span class="en">tenth</span>، <span class="en">hundredth</span>.</li>
+<li>تغييرات إملائية: <span class="en">five → fifth</span>، <span class="en">twelve → twelfth</span>، <span class="en">eight → eighth</span>، <span class="en">nine → ninth</span>.</li>
+<li>العشرات تنتهي بـ <span class="en">-ieth</span>: <span class="en">twenty → twentieth</span>، <span class="en">ninety → ninetieth</span>.</li>
+<li>في الأرقام المركبة نغيّر الكلمة الأخيرة فقط: <span class="en">twenty-first</span>، <span class="en">one hundred and third</span>.</li>
+</ul>
+<h3>الاختصار بالأرقام</h3>
+<div class="note hi">النهاية حسب آخر رقم: <span class="en">1st 2nd 3rd 4th</span>. لكن <b>11 و12 و13</b> استثناء: <span class="en">11th 12th 13th</span>. ثم <span class="en">21st 22nd 23rd 24th</span> و<span class="en">101st</span> و<span class="en">111th</span>.</div>
+<h3>أين نستعملها</h3>
+<ul>
+<li>التواريخ: <span class="en">December 19th</span>، <span class="en">the nineteenth of December</span>.</li>
+<li>الطوابق: <span class="en">on the third floor</span>.</li>
+<li>المراكز: <span class="en">in first place</span>، <span class="en">the 21st century</span>.</li>
+</ul>
+<div class="tool"><label for="od"><b>جرّب:</b> اكتب رقماً لترى ترتيبيه</label>
+<input id="od" inputmode="numeric" autocomplete="off" dir="ltr" value="22"><div class="out" id="odOut"></div></div>
+</article>
+
+<article class="lesson" id="L5" hidden data-title="كسور وعشرية ونسب">
+<h2>الدرس 5 · الكسور والأعداد العشرية والنسب</h2>
+<h3>الكسور: البسط رقم عادي والمقام ترتيبي</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">1/2</td><td class="en">a half</td></tr>
+<tr><td class="en">1/3</td><td class="en">a third</td></tr>
+<tr><td class="en">1/4</td><td class="en">a quarter</td></tr>
+<tr><td class="en">3/4</td><td class="en">three quarters</td></tr>
+<tr><td class="en">2/3</td><td class="en">two thirds</td></tr>
+<tr><td class="en">1/5</td><td class="en">a fifth</td></tr>
+<tr><td class="en">3/8</td><td class="en">three eighths</td></tr>
+<tr><td class="en">1 1/2</td><td class="en">one and a half</td></tr></table></div>
+<p>الكسور الكبيرة والمعقدة تُقرأ بكلمة <span class="en">over</span>: <span class="en">17/25 = seventeen over twenty-five</span>.</p>
+<h3>الأعداد العشرية</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">3.14</td><td class="en">three point one four</td></tr>
+<tr><td class="en">0.5</td><td class="en">zero point five</td></tr>
+<tr><td class="en">0.05</td><td class="en">zero point zero five</td></tr>
+<tr><td class="en">12.75</td><td class="en">twelve point seven five</td></tr></table></div>
+<div class="note hi">بعد النقطة نقرأ كل رقم وحده، فلا نقول three point fourteen.</div>
+<h3>النسب والمقارنات</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">25%</td><td class="en">twenty-five percent</td></tr>
+<tr><td class="en">3:1</td><td class="en">three to one</td></tr>
+<tr><td class="en">100%</td><td class="en">one hundred percent</td></tr>
+<tr><td class="en">2.5%</td><td class="en">two point five percent</td></tr></table></div>
+</article>
+
+<article class="lesson" id="L6" hidden data-title="سنوات ووقت ومال وهاتف">
+<h2>الدرس 6 · السنوات والتواريخ والوقت والمال والهاتف</h2>
+<h3>السنوات</h3>
+<div class="tbl"><table><tr><th>السنة</th><th>القراءة</th></tr>
+<tr><td class="en">1999</td><td class="en">nineteen ninety-nine</td></tr>
+<tr><td class="en">1905</td><td class="en">nineteen oh five</td></tr>
+<tr><td class="en">1900</td><td class="en">nineteen hundred</td></tr>
+<tr><td class="en">2000</td><td class="en">two thousand</td></tr>
+<tr><td class="en">2009</td><td class="en">two thousand nine</td></tr>
+<tr><td class="en">2010</td><td class="en">twenty ten</td></tr>
+<tr><td class="en">2026</td><td class="en">twenty twenty-six (أو two thousand twenty-six)</td></tr></table></div>
+<p>نقسم السنة إلى جزأين من رقمين: 19|99 ثم 20|26.</p>
+<h3>التواريخ</h3>
+<ul>
+<li>أمريكي: <span class="en">December nineteenth, twenty twenty-six</span> (12/19/2026).</li>
+<li>بريطاني: <span class="en">the nineteenth of December, twenty twenty-six</span> (19/12/2026).</li>
+</ul>
+<h3>الوقت</h3>
+<div class="tbl"><table><tr><th>الوقت</th><th>القراءة</th></tr>
+<tr><td class="en">2:00</td><td class="en">two o'clock</td></tr>
+<tr><td class="en">2:15</td><td class="en">two fifteen / quarter past two</td></tr>
+<tr><td class="en">2:30</td><td class="en">two thirty / half past two</td></tr>
+<tr><td class="en">2:45</td><td class="en">two forty-five / quarter to three</td></tr>
+<tr><td class="en">7:05</td><td class="en">seven oh five / five past seven</td></tr>
+<tr><td class="en">14:16</td><td class="en">fourteen sixteen / sixteen past two</td></tr></table></div>
+<h3>المال</h3>
+<div class="tbl"><table><tr><th>المبلغ</th><th>القراءة</th></tr>
+<tr><td class="en">$4.99</td><td class="en">four dollars and ninety-nine cents / four ninety-nine</td></tr>
+<tr><td class="en">£20</td><td class="en">twenty pounds</td></tr>
+<tr><td class="en">€1.50</td><td class="en">one euro fifty</td></tr>
+<tr><td class="en">50p</td><td class="en">fifty pence</td></tr></table></div>
+<h3>الهاتف والغرف والحافلات</h3>
+<ul>
+<li>رقم الهاتف يُقرأ رقماً رقماً: <span class="en">555-0199 = five five five, oh one nine nine</span>.</li>
+<li>الرقم المكرر في البريطانية: <span class="en">77 = double seven</span>، <span class="en">777 = triple seven</span>.</li>
+<li>الغرفة: <span class="en">305 = three oh five</span>. الحافلة: <span class="en">bus 12 = bus twelve</span>.</li>
+<li>الحرارة: <span class="en">-5°C = minus five degrees</span> أو <span class="en">five below zero</span>.</li>
+</ul>
+</article>
+
+<article class="lesson" id="L7" hidden data-title="لغة الحساب">
+<h2>الدرس 7 · لغة العمليات الحسابية</h2>
+<div class="tbl"><table><tr><th>الرمز</th><th>الاسم</th><th>مثال</th></tr>
+<tr><td class="en">+</td><td class="en">plus / and</td><td class="en">7 + 5 = 12: seven plus five equals twelve</td></tr>
+<tr><td class="en">−</td><td class="en">minus</td><td class="en">9 − 4 = 5: nine minus four is five</td></tr>
+<tr><td class="en">×</td><td class="en">times / multiplied by</td><td class="en">6 × 3 = 18: six times three is eighteen</td></tr>
+<tr><td class="en">÷</td><td class="en">divided by</td><td class="en">10 ÷ 2 = 5: ten divided by two is five</td></tr>
+<tr><td class="en">=</td><td class="en">equals / is</td><td class="en">2 + 2 = 4: two and two is four</td></tr>
+<tr><td class="en">5²</td><td class="en">squared</td><td class="en">five squared is twenty-five</td></tr>
+<tr><td class="en">2³</td><td class="en">cubed</td><td class="en">two cubed is eight</td></tr>
+<tr><td class="en">√9</td><td class="en">square root</td><td class="en">the square root of nine is three</td></tr>
+<tr><td class="en">&gt; / &lt;</td><td class="en">greater than / less than</td><td class="en">5 &gt; 3: five is greater than three</td></tr></table></div>
+<p>ملاحظة: الفعل بعد الجمع والطرح يمكن أن يكون مفرداً في الحديث السريع: <span class="en">two plus two is four</span>.</p>
+</article>
+
+<article class="lesson" id="L8" hidden data-title="مضاعفات وكميات وبادئات">
+<h2>الدرس 8 · المضاعفات والكميات والبادئات</h2>
+<div class="tbl"><table><tr><th>الكلمة</th><th>المعنى</th></tr>
+<tr><td class="en">once / twice / three times</td><td>مرة / مرتان / ثلاث مرات (لا نقول two times إلا نادراً)</td></tr>
+<tr><td class="en">single / double / triple</td><td>مفرد / مزدوج أو ضعف / ثلاثي أو ثلاثة أضعاف</td></tr>
+<tr><td class="en">a pair / a couple</td><td>زوج / اثنان تقريباً</td></tr>
+<tr><td class="en">a dozen / half a dozen</td><td>اثنا عشر / ستة</td></tr>
+<tr><td class="en">a few / several</td><td>قليل (3 تقريباً) / عدة (أكثر من few)</td></tr>
+<tr><td class="en">a score</td><td>عشرون (قديمة وأدبية)</td></tr>
+<tr><td class="en">decade / century / millennium</td><td>عقد (10 سنوات) / قرن / ألفية</td></tr></table></div>
+<h3>بادئات الأرقام في الكلمات</h3>
+<div class="tbl"><table><tr><th>البادئة</th><th>الرقم</th><th>مثال</th></tr>
+<tr><td class="en">mono- / uni-</td><td>1</td><td class="en">monorail, unicycle</td></tr>
+<tr><td class="en">bi- / di-</td><td>2</td><td class="en">bicycle, divide</td></tr>
+<tr><td class="en">tri-</td><td>3</td><td class="en">triangle, tricycle</td></tr>
+<tr><td class="en">quad-</td><td>4</td><td class="en">quadrant, quadruple</td></tr>
+<tr><td class="en">penta- / hexa- / octa-</td><td>5 / 6 / 8</td><td class="en">pentagon, hexagon, octopus</td></tr>
+<tr><td class="en">deca- / cent- / kilo-</td><td>10 / 100 / 1000</td><td class="en">decade, century, kilometer</td></tr></table></div>
+<h3>الأرقام الرومانية</h3>
+<div class="tbl"><table><tr><th>I</th><th>V</th><th>X</th><th>L</th><th>C</th><th>D</th><th>M</th></tr>
+<tr><td class="en">1</td><td class="en">5</td><td class="en">10</td><td class="en">50</td><td class="en">100</td><td class="en">500</td><td class="en">1000</td></tr></table></div>
+<p>الأصغر قبل الأكبر يُطرح: <span class="en">IV = 4</span>، <span class="en">IX = 9</span>. بعده يُجمع: <span class="en">VI = 6</span>، <span class="en">XVIII = 18</span>. وتُقرأ بالترتيبي مع الملوك: <span class="en">Henry VIII = Henry the Eighth</span>، وبالعادي مع الفصول: <span class="en">Chapter IV = chapter four</span>.</p>
+</article>
+
+<article class="lesson" id="L9" hidden data-title="الأخطاء الشائعة">
+<h2>الدرس 9 · الأخطاء التي يقع فيها المتعلمون</h2>
+<div class="tbl"><table><tr><th>خطأ</th><th>صحيح</th><th>السبب</th></tr>
+<tr><td class="en">fourty</td><td class="en">forty</td><td>لا u في forty</td></tr>
+<tr><td class="en">two hundreds</td><td class="en">two hundred</td><td>لا s بعد رقم محدد</td></tr>
+<tr><td class="en">ten thousands people</td><td class="en">ten thousand people</td><td>نفس السبب</td></tr>
+<tr><td class="en">hundred of people</td><td class="en">hundreds of people</td><td>غير محدد يأخذ s وof</td></tr>
+<tr><td class="en">fiveteen / threeteen</td><td class="en">fifteen / thirteen</td><td>تتغير بداية الكلمة</td></tr>
+<tr><td class="en">eightteen</td><td class="en">eighteen</td><td>t واحدة</td></tr>
+<tr><td class="en">fiveth / twelveth</td><td class="en">fifth / twelfth</td><td>ve تتحول إلى f</td></tr>
+<tr><td class="en">nineth</td><td class="en">ninth</td><td>تحذف e</td></tr>
+<tr><td class="en">twenty one</td><td class="en">twenty-one</td><td>الشرطة بين العشرات والآحاد</td></tr>
+<tr><td class="en">three point fourteen</td><td class="en">three point one four</td><td>الأرقام بعد النقطة فرادى</td></tr>
+<tr><td class="en">11st / 12nd / 13rd</td><td class="en">11th / 12th / 13th</td><td>11-13 استثناء</td></tr>
+<tr><td class="en">thirty ↔ thirteen</td><td colspan="2">تدرّب على التشديد: THIR-ty و thir-TEEN</td></tr></table></div>
+<div class="note hi"><b>طريقة الإتقان:</b> أعد تمرين الاستماع حتى تتجاوز 90% دون مساعدة، ثم راجع أخطاءك من تمرين «مراجعة أخطائي»، ثم ادخل الاختبار.</div>
+</article>
+
+
+<article class="lesson" id="L10" hidden data-title="العقود والأعمار">
+<h2>الدرس 10 · العقود والأعمار والقرون والعصور</h2>
+<h3>العقود (decades)</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">the 1990s / the '90s</td><td class="en">the nineteen nineties / the nineties</td></tr>
+<tr><td class="en">the 2000s</td><td class="en">the two thousands / the noughties (بريطاني)</td></tr>
+<tr><td class="en">the 2010s</td><td class="en">the twenty tens</td></tr>
+<tr><td class="en">the 1800s</td><td class="en">the eighteen hundreds</td></tr>
+<tr><td class="en">the 1920s</td><td class="en">the nineteen twenties</td></tr></table></div>
+<p>نضيف <span class="en">s</span> بلا فاصلة عليا: <span class="en">1990s</span> وليس <span class="en">1990's</span>.</p>
+<h3>بداية العقد ووسطه ونهايته</h3>
+<ul><li><span class="en">in the early 1990s</span> (91-93 تقريباً)</li><li><span class="en">in the mid-1990s</span> (94-96)</li><li><span class="en">in the late 1990s</span> (97-99)</li></ul>
+<h3>الأعمار</h3>
+<div class="tbl"><table><tr><th>الجملة</th><th>المعنى</th></tr>
+<tr><td class="en">I am twenty-five (years old).</td><td>عمري 25 سنة.</td></tr>
+<tr><td class="en">a twenty-five-year-old student</td><td>طالب عمره 25. نستعمل المفرد مع الشرطات قبل الاسم.</td></tr>
+<tr><td class="en">She is in her thirties.</td><td>هي في الثلاثينات.</td></tr>
+<tr><td class="en">He is in his early forties.</td><td>في بداية الأربعينات.</td></tr>
+<tr><td class="en">a man in his mid-fifties</td><td>رجل في منتصف الخمسينات.</td></tr>
+<tr><td class="en">under eighteen / over sixty-five</td><td>تحت 18 / فوق 65 (فئات الأعمار في الاستبيانات).</td></tr>
+<tr><td class="en">aged 18 to 24</td><td>بعمر 18 إلى 24.</td></tr></table></div>
+<div class="note hi"><b>قاعدة مهمة:</b> المفرد قبل الاسم والجمع بعد الرقم: <span class="en">a ten-minute walk</span> لكن <span class="en">The walk takes ten minutes</span>. وكذلك <span class="en">a two-hour flight</span> و<span class="en">a five-day course</span> و<span class="en">a three-bedroom apartment</span>.</div>
+<h3>القرون والعصور</h3>
+<ul>
+<li>القرن بالترتيبي: <span class="en">the 21st century = the twenty-first century</span> (سنوات 2001-2100). و<span class="en">the 1800s = the nineteenth century</span>.</li>
+<li><span class="en">BC</span> أو <span class="en">BCE</span> قبل الميلاد، و<span class="en">AD</span> أو <span class="en">CE</span> بعده: <span class="en">in 500 BC = in five hundred B-C</span>، <span class="en">in AD 622</span>.</li>
+<li>وحدات الزمن: <span class="en">decade</span> عقد، <span class="en">century</span> قرن، <span class="en">millennium</span> ألفية، <span class="en">fortnight</span> أسبوعان (بريطاني)، <span class="en">semester / term</span> فصل دراسي.</li>
+<li>تكرار: <span class="en">once a week</span>، <span class="en">twice a month</span>، <span class="en">three times a year</span>، <span class="en">every other day</span> (يوم بعد يوم).</li>
+</ul>
+</article>
+
+<article class="lesson" id="L11" hidden data-title="القياسات والوحدات">
+<h2>الدرس 11 · القياسات والوحدات</h2>
+<h3>الطول والوزن والحجم</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">1.75 m</td><td class="en">one point seven five meters (أو one seventy-five)</td></tr>
+<tr><td class="en">5'10"</td><td class="en">five foot ten / five feet ten inches</td></tr>
+<tr><td class="en">2.5 kg</td><td class="en">two point five kilograms</td></tr>
+<tr><td class="en">180 lbs</td><td class="en">one hundred and eighty pounds</td></tr>
+<tr><td class="en">500 ml</td><td class="en">five hundred milliliters</td></tr>
+<tr><td class="en">3 L</td><td class="en">three liters</td></tr>
+<tr><td class="en">12 oz</td><td class="en">twelve ounces</td></tr>
+<tr><td class="en">10 km</td><td class="en">ten kilometers</td></tr>
+<tr><td class="en">26.2 miles</td><td class="en">twenty-six point two miles</td></tr>
+<tr><td class="en">60 mph</td><td class="en">sixty miles per hour</td></tr>
+<tr><td class="en">100 km/h</td><td class="en">one hundred kilometers per hour</td></tr>
+<tr><td class="en">50 m²</td><td class="en">fifty square meters</td></tr></table></div>
+<h3>الحرارة</h3>
+<ul><li><span class="en">25°C = twenty-five degrees Celsius</span></li><li><span class="en">98.6°F = ninety-eight point six degrees Fahrenheit</span></li><li><span class="en">−5°C = minus five / five below zero</span></li><li>للتحويل: <span class="en">°F = °C × 9/5 + 32</span>. الماء يتجمد عند <span class="en">0°C = 32°F</span> ويغلي عند <span class="en">100°C = 212°F</span>.</li></ul>
+<h3>الأمريكي والمتري</h3>
+<div class="tbl"><table><tr><th>الوحدة</th><th>تساوي تقريباً</th></tr>
+<tr><td class="en">1 inch</td><td>2.54 سم</td></tr><tr><td class="en">1 foot (جمعها feet)</td><td>30.5 سم</td></tr>
+<tr><td class="en">1 mile</td><td>1.6 كم</td></tr><tr><td class="en">1 pound (lb)</td><td>0.45 كغ</td></tr>
+<tr><td class="en">1 ounce (oz)</td><td>28 غراماً</td></tr><tr><td class="en">1 gallon (US)</td><td>3.8 لتر</td></tr></table></div>
+<p>أمريكا وبريطانيا تستعملان الميل والرطل والفهرنهايت في الحياة اليومية، وغالبية العالم تستعمل المتري. في دراستك سترى المتري في الأبحاث.</p>
+<h3>قاعدة الجمع</h3>
+<p>بعد رقم أكبر من واحد تجمع الوحدة: <span class="en">two meters</span>، <span class="en">five pounds</span>. لكن الوحدة قبل الاسم تبقى مفردة: <span class="en">a two-meter table</span>. واللغة المنطوقة تحذف الوحدة أحياناً: <span class="en">He is six two</span> = 6 أقدام و2 بوصة.</p>
+<h3>بادئات النظام المتري</h3>
+<div class="tbl"><table><tr><th>البادئة</th><th>المعنى</th><th>مثال</th></tr>
+<tr><td class="en">milli- (m)</td><td>جزء من ألف</td><td class="en">millimeter, milligram</td></tr>
+<tr><td class="en">centi- (c)</td><td>جزء من مئة</td><td class="en">centimeter</td></tr>
+<tr><td class="en">kilo- (k)</td><td>ألف</td><td class="en">kilometer, kilogram</td></tr>
+<tr><td class="en">mega- (M)</td><td>مليون</td><td class="en">megabyte</td></tr>
+<tr><td class="en">giga- (G)</td><td>مليار</td><td class="en">gigabyte</td></tr>
+<tr><td class="en">tera- (T)</td><td>تريليون</td><td class="en">terabyte</td></tr></table></div>
+</article>
+
+<article class="lesson" id="L12" hidden data-title="سالب وتقريب ومدى">
+<h2>الدرس 12 · السالب والتقريب والمدى والمقارنة</h2>
+<h3>الأعداد السالبة</h3>
+<ul><li><span class="en">−7 = minus seven</span> أو <span class="en">negative seven</span> (الأكثر استعمالاً في الرياضيات والعلوم).</li><li>الحرارة: <span class="en">It's minus ten outside.</span></li><li>المحاسبة: <span class="en">in the red</span> = بالسالب (دين)، <span class="en">in the black</span> = بالموجب.</li></ul>
+<h3>التقريب</h3>
+<div class="tbl"><table><tr><th>التعبير</th><th>المعنى</th></tr>
+<tr><td class="en">about / around / approximately / roughly</td><td>حوالي: <span class="en">about 200 people</span></td></tr>
+<tr><td class="en">nearly / almost</td><td>يقارب لكنه أقل قليلاً: <span class="en">nearly 50%</span></td></tr>
+<tr><td class="en">just over / just under</td><td>أكثر / أقل بقليل: <span class="en">just over a million</span></td></tr>
+<tr><td class="en">over / more than / exceeding</td><td>أكثر من</td></tr>
+<tr><td class="en">under / less than / fewer than</td><td>أقل من. <span class="en">fewer</span> للمعدود: <span class="en">fewer than ten students</span></td></tr>
+<tr><td class="en">at least / at most</td><td>على الأقل / على الأكثر</td></tr>
+<tr><td class="en">up to</td><td>حتى (حد أقصى): <span class="en">up to 30% off</span></td></tr>
+<tr><td class="en">or so</td><td>أو نحو ذلك: <span class="en">twenty or so</span></td></tr>
+<tr><td class="en">a couple of / a few / dozens of / hundreds of</td><td>اثنان / بضعة / عشرات / مئات</td></tr></table></div>
+<h3>المدى</h3>
+<ul>
+<li><span class="en">from 10 to 20</span> أو <span class="en">between 10 and 20</span>. لا نخلط: <span class="en">between 10 to 20</span> خطأ.</li>
+<li><span class="en">10–20</span> تُقرأ <span class="en">ten to twenty</span>.</li>
+<li><span class="en">aged 18 and over</span>، <span class="en">ages 5 to 12</span>.</li>
+</ul>
+<h3>أضعاف ونسب</h3>
+<div class="tbl"><table><tr><th>التعبير</th><th>المعنى</th></tr>
+<tr><td class="en">double / twice as much</td><td>ضعف</td></tr>
+<tr><td class="en">triple / three times as many</td><td>ثلاثة أضعاف</td></tr>
+<tr><td class="en">half as many</td><td>نصف العدد</td></tr>
+<tr><td class="en">a third / a quarter of the students</td><td>ثلث / ربع الطلاب</td></tr>
+<tr><td class="en">one in five</td><td>واحد من كل خمسة (20%)</td></tr>
+<tr><td class="en">nine out of ten</td><td>تسعة من عشرة</td></tr>
+<tr><td class="en">the majority / a minority</td><td>الأغلبية / الأقلية</td></tr>
+<tr><td class="en">per cent / percentage point</td><td>بالمئة / نقطة مئوية (الفرق بين 20% و25% هو five percentage points)</td></tr></table></div>
+<h3>نتائج المباريات</h3>
+<ul><li><span class="en">3-1 = three one</span> أو <span class="en">three to one</span>.</li><li><span class="en">2-2 = two all</span> (بريطاني) أو <span class="en">two-two</span>.</li><li><span class="en">0-0 = nil-nil</span> (بريطاني) أو <span class="en">zero-zero</span>.</li><li>تنس: <span class="en">15-30 = fifteen thirty</span>، <span class="en">40-0 = forty love</span>.</li></ul>
+</article>
+
+<article class="lesson" id="L13" hidden data-title="السفر">
+<h2>الدرس 13 · الأرقام في السفر</h2>
+<h3>المطار والرحلة</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">Flight BA 245</td><td class="en">B A two four five (رقم الرحلة رقماً رقماً)</td></tr>
+<tr><td class="en">Gate 32</td><td class="en">gate thirty-two</td></tr>
+<tr><td class="en">Seat 14A</td><td class="en">seat fourteen A</td></tr>
+<tr><td class="en">Terminal 2</td><td class="en">terminal two</td></tr>
+<tr><td class="en">Boarding at 18:40</td><td class="en">eighteen forty / six forty p.m.</td></tr>
+<tr><td class="en">Baggage limit 23 kg</td><td class="en">twenty-three kilos</td></tr>
+<tr><td class="en">Passport no. 123456789</td><td class="en">رقماً رقماً: one two three, four five six, seven eight nine</td></tr></table></div>
+<p>الأرقام الطويلة تُقرأ مجموعات من ثلاثة أو أربعة مع وقفة صغيرة بينها، وهكذا يتوقعها المستمع.</p>
+<h3>الفندق</h3>
+<ul>
+<li>الغرفة 1207: <span class="en">twelve oh seven</span>. الغرفة 305: <span class="en">three oh five</span>. الغرفة 420: <span class="en">four twenty</span>.</li>
+<li><span class="en">A double room for three nights at $120 a night.</span> غرفة مزدوجة لثلاث ليال بـ 120 دولاراً لليلة.</li>
+<li><span class="en">Check-out is at eleven a.m.</span></li>
+<li><span class="en">The Wi-Fi password is ...</span> تُكتب الأرقام فرادى.</li>
+</ul>
+<div class="note hi"><b>الطوابق تختلف:</b> في أمريكا الطابق الأرضي <span class="en">first floor</span>. وفي بريطانيا الأرضي <span class="en">ground floor</span> والذي فوقه <span class="en">first floor</span>. فالطابق الثاني الأمريكي هو الأول البريطاني. اسأل عند الحاجة: <span class="en">Which floor is that in American terms?</span></div>
+<h3>العناوين والرموز البريدية</h3>
+<ul>
+<li><span class="en">221B Baker Street</span> = two twenty-one B Baker Street.</li>
+<li><span class="en">1600 Pennsylvania Avenue</span> = sixteen hundred Pennsylvania Avenue.</li>
+<li><span class="en">10 Downing Street</span> = ten Downing Street.</li>
+<li>الرمز البريدي الأمريكي (ZIP): خمسة أرقام تُقرأ فرادى: <span class="en">10001 = one oh oh oh one</span>.</li>
+<li>الرمز البريدي البريطاني يمزج الحروف والأرقام: <span class="en">SW1A 1AA</span> يُقرأ حرفاً حرفاً ورقماً رقماً.</li>
+</ul>
+<h3>الوقت والتواريخ في الجداول</h3>
+<ul>
+<li>القطارات في أوروبا تستعمل 24 ساعة: <span class="en">19:45 = nineteen forty-five</span> وفي الكلام <span class="en">a quarter to eight in the evening</span>.</li>
+<li><span class="en">a.m.</span> قبل الظهر (من منتصف الليل)، و<span class="en">p.m.</span> بعده. <span class="en">12 a.m. = midnight</span> و<span class="en">12 p.m. = noon</span>.</li>
+<li>تواريخ أمريكية 12/19/2026 وبريطانية 19/12/2026. التاريخ 03/04 غامض، فاسأل: <span class="en">Is that March fourth or the third of April?</span></li>
+</ul>
+<h3>الدفع والمال</h3>
+<ul>
+<li><span class="en">$12.50 = twelve fifty</span> أو <span class="en">twelve dollars and fifty cents</span>.</li>
+<li><span class="en">£3.20 = three pounds twenty</span>.</li>
+<li><span class="en">20% tip = a twenty percent tip</span>. في أمريكا البقشيش 15-20% غالباً.</li>
+<li><span class="en">It's ten percent off.</span> خصم 10%.</li>
+<li><span class="en">Exchange rate: 1 dollar = 0.92 euros.</span> = one dollar equals zero point nine two euros.</li>
+<li>بطاقة الدفع: أربع مجموعات من أربعة أرقام: <span class="en">one two three four, five six seven eight...</span></li>
+</ul>
+<h3>جمل جاهزة</h3>
+<ul>
+<li><span class="en">Could you repeat that number, please?</span> هل تعيد الرقم؟</li>
+<li><span class="en">Could you write it down for me?</span> هل تكتبه لي؟</li>
+<li><span class="en">Is that one-five or five-zero?</span> أهو 15 أم 50؟</li>
+<li><span class="en">So that's three oh five, right?</span> إذن 305، أليس كذلك؟</li>
+</ul>
+</article>
+
+<article class="lesson" id="L14" hidden data-title="الدراسة في الخارج">
+<h2>الدرس 14 · الأرقام في الدراسة بالخارج</h2>
+<h3>المعدل والدرجات والساعات</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة / المعنى</th></tr>
+<tr><td class="en">GPA 3.5</td><td class="en">a G-P-A of three point five (من 4.0 في أمريكا)</td></tr>
+<tr><td class="en">a 3.8 out of 4.0</td><td class="en">three point eight out of four point oh</td></tr>
+<tr><td class="en">85%</td><td class="en">eighty-five percent</td></tr>
+<tr><td class="en">A, B+, C−</td><td class="en">A, B plus, C minus</td></tr>
+<tr><td class="en">3 credits</td><td class="en">three credit hours (الساعة المعتمدة)</td></tr>
+<tr><td class="en">120 credits</td><td class="en">one hundred and twenty credits للتخرج تقريباً</td></tr>
+<tr><td class="en">CS 101</td><td class="en">C-S one oh one (رمز المقرر)</td></tr>
+<tr><td class="en">MATH 2250</td><td class="en">math twenty-two fifty</td></tr>
+<tr><td class="en">Room 3.14</td><td class="en">room three fourteen (في بريطانيا الطابق 3 والغرفة 14)</td></tr>
+<tr><td class="en">Student ID 20261234</td><td class="en">رقماً رقماً: two oh two six, one two three four</td></tr></table></div>
+<p>في بريطانيا الدرجات الجامعية تُسمّى <span class="en">first-class (70%+)</span>، <span class="en">upper second (2:1) 60-69%</span>، <span class="en">lower second (2:2)</span>. تُقرأ <span class="en">two-one</span>، <span class="en">two-two</span>. أما في أمريكا فالمقياس حروف من A إلى F.</p>
+<h3>الجدول الدراسي</h3>
+<ul>
+<li><span class="en">Lectures are on Mondays and Wednesdays at 9:30.</span> المحاضرات الاثنين والأربعاء 9:30.</li>
+<li><span class="en">Office hours: Thursday, two to four p.m.</span></li>
+<li><span class="en">The deadline is the 15th of March at midnight.</span></li>
+<li><span class="en">The essay should be 2,000 words, plus or minus ten percent.</span> زائد أو ناقص 10%.</li>
+<li><span class="en">The exam is worth forty percent of your final grade.</span> يساوي 40% من الدرجة.</li>
+<li>الفصول: <span class="en">fall / spring semester</span> (أمريكا)، و<span class="en">autumn term</span> (بريطانيا). و<span class="en">academic year 2026-27</span> = twenty twenty-six to twenty-seven.</li>
+<li>مراحل: <span class="en">undergraduate (bachelor's)</span>، <span class="en">master's</span>، <span class="en">PhD</span>. و<span class="en">freshman, sophomore, junior, senior</span> = السنة 1 ثم 2 ثم 3 ثم 4 في أمريكا.</li>
+</ul>
+<h3>المال والسكن</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">Tuition $25,000 per year</td><td class="en">twenty-five thousand dollars a year</td></tr>
+<tr><td class="en">Rent £1,200 a month</td><td class="en">twelve hundred pounds a month / one thousand two hundred</td></tr>
+<tr><td class="en">Deposit: one month's rent</td><td class="en">التأمين = إيجار شهر</td></tr>
+<tr><td class="en">a two-bedroom flat</td><td class="en">شقة بغرفتين (flat بريطاني، apartment أمريكي)</td></tr>
+<tr><td class="en">a 12-month lease</td><td class="en">عقد إيجار لمدة 12 شهراً</td></tr>
+<tr><td class="en">Scholarship of 50%</td><td class="en">a fifty percent scholarship / a half-tuition scholarship</td></tr>
+<tr><td class="en">Visa fee $185</td><td class="en">one hundred and eighty-five dollars</td></tr>
+<tr><td class="en">Application deadline: January 15</td><td class="en">January fifteenth</td></tr></table></div>
+<p>في الكلام الأمريكي: <span class="en">1,200 = twelve hundred</span> شائعة للمبالغ حتى 9,999 تقريباً، وكذلك السنوات.</p>
+<h3>مواعيد تنسيقية</h3>
+<ul><li><span class="en">The semester starts on the 8th of September.</span></li><li><span class="en">Orientation week lasts five days.</span></li><li><span class="en">You must be on campus 48 hours before the exam.</span></li></ul>
+</article>
+
+<article class="lesson" id="L15" hidden data-title="IELTS و TOEFL">
+<h2>الدرس 15 · الأرقام في IELTS وTOEFL</h2>
+<h3>صيغة الاختبارين (تحقق منها من المواقع الرسمية)</h3>
+<div class="tbl"><table><tr><th>IELTS الأكاديمي</th><th>التفاصيل</th></tr>
+<tr><td class="en">Listening</td><td>40 سؤالاً في 4 أجزاء، نحو 30 دقيقة</td></tr>
+<tr><td class="en">Reading</td><td>40 سؤالاً في 3 نصوص، 60 دقيقة</td></tr>
+<tr><td class="en">Writing</td><td>مهمتان، 60 دقيقة: Task 1 لا تقل عن 150 كلمة، وTask 2 لا تقل عن 250 كلمة</td></tr>
+<tr><td class="en">Speaking</td><td>3 أجزاء، 11 إلى 14 دقيقة</td></tr>
+<tr><td class="en">Band score</td><td>من 1 إلى 9 بخطوة نصف درجة: <span class="en">six point five</span> (6.5)</td></tr></table></div>
+<p>درجة <span class="en">Overall band 7.0</span> تُقرأ <span class="en">band seven</span> أو <span class="en">seven point oh</span>.</p>
+<div class="note hi"><b>TOEFL تغيّر:</b> منذ يناير 2026 يعرض TOEFL iBT درجة لكل قسم من 1 إلى 6 بخطوة 0.5، والدرجة الكلية متوسط الأقسام الأربعة. تُقرأ <span class="en">band four point five</span>. أما التقارير القديمة فمن 0 إلى 120 (أربعة أقسام، كل منها 30): <span class="en">a score of ninety-five out of one hundred and twenty</span>. بعض الجامعات تذكر الاثنتين، فاسأل عن المطلوب بالضبط.</div>
+<h3>فخاخ الاستماع في IELTS</h3>
+<ol>
+<li><b>13 أم 30؟</b> المتحدث قد يصحح نفسه: <span class="en">It's thirteen... sorry, thirty.</span> اكتب الأخير دائماً.</li>
+<li><b>الأرقام تُكتب بالأرقام</b> ما لم يطلب السؤال كلمة واحدة. لا تكتب <span class="en">forty</span> إن كان الجواب رقماً.</li>
+<li><b>الوحدة قد تكون مكتوبة قبل الفراغ:</b> <span class="en">£ ___</span> فاكتب الرقم فقط: <span class="en">12.50</span>.</li>
+<li><b>الهاتف:</b> <span class="en">oh</span> و<span class="en">zero</span> و<span class="en">double</span>. <span class="en">double five</span> = 55.</li>
+<li><b>الهجاء:</b> الأسماء تُهجّى حرفاً حرفاً، وفي الحروف: <span class="en">A (ay), E (ee), I (eye), G (jee), J (jay)</span>.</li>
+<li><b>التواريخ:</b> <span class="en">the third of May</span> تُكتب 3 May أو May 3rd. كلاهما مقبول.</li>
+<li><b>حد الكلمات:</b> التعليمة <span class="en">NO MORE THAN TWO WORDS AND/OR A NUMBER</span> تعني كلمتين على الأكثر و/أو رقماً. فالجواب <span class="en">Tuesday morning</span> أو <span class="en">45 minutes</span> مقبول، وأي زيادة تُلغي الدرجة.</li>
+<li><b>الرقم المكتوب بالحروف:</b> إذا كان الجواب رقماً فاكتبه بالأرقام (<span class="en">12</span>) ما دام النموذج لا يطلب خلاف ذلك، فهذا يوفر الكلمات ويقلل أخطاء الإملاء.</li>
+<li><b>الإملاء يُحتسب:</b> كتابة <span class="en">fourty</span> خطأ فتخسر الدرجة.</li>
+</ol>
+<h3>Writing Task 1: وصف الرسوم البيانية</h3>
+<div class="tbl"><table><tr><th>الفكرة</th><th>تعابير</th></tr>
+<tr><td>ارتفاع</td><td class="en">rose / increased / climbed / grew from 20% to 35%</td></tr>
+<tr><td>هبوط</td><td class="en">fell / decreased / dropped / declined by 10%</td></tr>
+<tr><td>ثبات</td><td class="en">remained stable / stayed at 40% / leveled off</td></tr>
+<tr><td>قمة وقاع</td><td class="en">peaked at 60% / hit a low of 5%</td></tr>
+<tr><td>تقلب</td><td class="en">fluctuated between 20% and 30%</td></tr>
+<tr><td>سرعة التغير</td><td class="en">sharply / dramatically / steadily / gradually / slightly</td></tr>
+<tr><td>أضعاف</td><td class="en">doubled / tripled / halved</td></tr>
+<tr><td>أرقام تقريبية</td><td class="en">just under a third / roughly half / well over 40%</td></tr>
+<tr><td>مقارنة</td><td class="en">twice as high as / three times more than / the lowest figure</td></tr></table></div>
+<div class="note"><b>الفرق بين to وby:</b> <span class="en">rose from 10 to 15</span> = ارتفع من 10 إلى 15 (القيمة النهائية). <span class="en">rose by 5</span> = ارتفع بمقدار 5 (الفرق). <span class="en">rose to 15</span> = وصل إلى 15.</div>
+<h3>مثال جاهز</h3>
+<p class="en" style="direction:ltr;text-align:left">The number of students rose sharply from 1,200 in 2010 to 3,600 in 2020, which means it tripled. In contrast, the figure for 2005 was just over a third of the 2015 total.</p>
+<h3>Speaking: كيف تنطق الأرقام والأعداد في الإجابة</h3>
+<ul>
+<li><span class="en">I live in a flat on the fourth floor with my family of five.</span></li>
+<li><span class="en">It takes about forty minutes to get there.</span></li>
+<li><span class="en">About eighty percent of my classmates have a part-time job.</span></li>
+<li>تجنّب الأرقام الطويلة جداً. استخدم <span class="en">around, roughly, nearly</span> لتبدو طبيعياً.</li>
+</ul>
+</article>
+
+<article class="lesson" id="L16" hidden data-title="العلوم والرياضيات">
+<h2>الدرس 16 · الأرقام في العلوم والرياضيات</h2>
+<h3>الأعداد الكبيرة جداً</h3>
+<div class="tbl"><table><tr><th>الرقم</th><th>الاسم</th><th>الأصفار</th></tr>
+<tr><td class="en">10<sup>3</sup></td><td class="en">thousand</td><td>3</td></tr>
+<tr><td class="en">10<sup>6</sup></td><td class="en">million</td><td>6</td></tr>
+<tr><td class="en">10<sup>9</sup></td><td class="en">billion</td><td>9</td></tr>
+<tr><td class="en">10<sup>12</sup></td><td class="en">trillion</td><td>12</td></tr>
+<tr><td class="en">10<sup>15</sup></td><td class="en">quadrillion</td><td>15</td></tr>
+<tr><td class="en">10<sup>18</sup></td><td class="en">quintillion</td><td>18</td></tr></table></div>
+<p>النظام المستعمل اليوم في الإنجليزية كلها هو <b>النظام القصير</b>: كل اسم جديد = ألف ضعف السابق. قديماً كانت بريطانيا تسمّي <span class="en">billion</span> مليون مليون (النظام الطويل)، لكنها تخلت عنه. وفي العربية والفرنسية والألمانية <span class="en">milliard</span> = مليار. لذلك انتبه حين تقرأ مصادر قديمة.</p>
+<h3>الترميز العلمي</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">3 × 10<sup>8</sup></td><td class="en">three times ten to the eighth (power)</td></tr>
+<tr><td class="en">6.02 × 10<sup>23</sup></td><td class="en">six point oh two times ten to the twenty-third</td></tr>
+<tr><td class="en">10<sup>−3</sup></td><td class="en">ten to the minus three</td></tr>
+<tr><td class="en">2<sup>10</sup></td><td class="en">two to the power of ten / two to the tenth</td></tr>
+<tr><td class="en">3.2e6</td><td class="en">three point two times ten to the sixth</td></tr></table></div>
+<h3>أعداد شهيرة</h3>
+<ul>
+<li><span class="en">The speed of light is about 300,000 kilometers per second.</span> (299,792,458 m/s = two hundred ninety-nine million, seven hundred ninety-two thousand, four hundred fifty-eight meters per second.)</li>
+<li><span class="en">The world population is about eight billion.</span></li>
+<li><span class="en">The Earth is about 4.5 billion years old.</span></li>
+<li><span class="en">π ≈ 3.14159 = three point one four one five nine.</span></li>
+</ul>
+<h3>بادئات الوحدات العلمية</h3>
+<div class="tbl"><table><tr><th>البادئة</th><th>القوة</th><th>مثال</th></tr>
+<tr><td class="en">nano- (n)</td><td class="en">10<sup>−9</sup></td><td class="en">nanometer</td></tr>
+<tr><td class="en">micro- (µ)</td><td class="en">10<sup>−6</sup></td><td class="en">micrometer, microgram</td></tr>
+<tr><td class="en">milli- (m)</td><td class="en">10<sup>−3</sup></td><td class="en">millimeter</td></tr>
+<tr><td class="en">kilo- (k)</td><td class="en">10<sup>3</sup></td><td class="en">kilowatt</td></tr>
+<tr><td class="en">mega- (M)</td><td class="en">10<sup>6</sup></td><td class="en">megahertz</td></tr>
+<tr><td class="en">giga- (G)</td><td class="en">10<sup>9</sup></td><td class="en">gigabyte</td></tr>
+<tr><td class="en">tera- (T)</td><td class="en">10<sup>12</sup></td><td class="en">terabyte</td></tr></table></div>
+<h3>الرياضيات</h3>
+<div class="tbl"><table><tr><th>الكتابة</th><th>القراءة</th></tr>
+<tr><td class="en">x² + 2x = 0</td><td class="en">x squared plus two x equals zero</td></tr>
+<tr><td class="en">y = 3x + 1</td><td class="en">y equals three x plus one</td></tr>
+<tr><td class="en">a/b</td><td class="en">a over b</td></tr>
+<tr><td class="en">∛27 = 3</td><td class="en">the cube root of twenty-seven is three</td></tr>
+<tr><td class="en">n!</td><td class="en">n factorial</td></tr>
+<tr><td class="en">x ≠ 5</td><td class="en">x does not equal five</td></tr>
+<tr><td class="en">x ≥ 3</td><td class="en">x is greater than or equal to three</td></tr>
+<tr><td class="en">|−4| = 4</td><td class="en">the absolute value of minus four is four</td></tr>
+<tr><td class="en">log₁₀ 100 = 2</td><td class="en">log base ten of one hundred is two</td></tr>
+<tr><td class="en">90°</td><td class="en">ninety degrees (right angle)</td></tr>
+<tr><td class="en">∑</td><td class="en">sum</td></tr>
+<tr><td class="en">( )</td><td class="en">parentheses (أمريكي) / brackets (بريطاني)</td></tr></table></div>
+<h3>الإحصاء والاحتمال</h3>
+<ul>
+<li><span class="en">mean</span> المتوسط، <span class="en">median</span> الوسيط، <span class="en">mode</span> المنوال، <span class="en">range</span> المدى، <span class="en">standard deviation</span> الانحراف المعياري.</li>
+<li><span class="en">There is a one in six chance.</span> احتمال واحد من ستة. <span class="en">The probability is 0.25 = zero point two five</span>.</li>
+<li><span class="en">p &lt; 0.05 = p is less than zero point oh five</span> (دلالة إحصائية).</li>
+<li><span class="en">The sample size was n = 120.</span> = n equals one hundred and twenty.</li>
+<li><span class="en">The result is statistically significant at the 95% level.</span></li>
+</ul>
+<h3>الكيمياء والفيزياء</h3>
+<ul>
+<li><span class="en">H₂O = H two O</span>، <span class="en">CO₂ = C O two</span>، <span class="en">NaCl = N A C L</span>.</li>
+<li><span class="en">pH 7 = pee-aitch seven</span> (متعادل).</li>
+<li><span class="en">0 K = zero kelvin</span> (لا نقول degrees kelvin).</li>
+<li><span class="en">9.8 m/s² = nine point eight meters per second squared</span>.</li>
+<li><span class="en">5 V, 2 A, 10 Ω = five volts, two amps, ten ohms</span>.</li>
+</ul>
+<h3>الأرقام المهمة في تقرير علمي</h3>
+<ul>
+<li><span class="en">significant figures</span> أرقام معنوية: 0.0045 فيه رقمان معنويان.</li>
+<li><span class="en">± 0.1 = plus or minus point one</span>.</li>
+<li><span class="en">parts per million (ppm)</span> جزء في المليون.</li>
+<li><span class="en">an order of magnitude</span> = عشرة أضعاف: <span class="en">three orders of magnitude</span> = ألف ضعف.</li>
+</ul>
+</article>
+
+<article class="lesson" id="L17" hidden data-title="كلام حقيقي ولهجات">
+<h2>الدرس 17 · الاستماع للكلام الحقيقي والفروق بين البريطاني والأمريكي</h2>
+<h3>لماذا تضيع الأرقام في الكلام السريع؟</h3>
+<div class="tbl"><table><tr><th>الظاهرة</th><th>ما يحدث</th></tr>
+<tr><td>t الأمريكية بين صوتين</td><td class="en">twenty ← "twenny"، thirty ← "thirdy"، eighty ← "eighdy"</td></tr>
+<tr><td>and تضعف</td><td class="en">two hundred and fifty ← "two hundred 'n' fifty"</td></tr>
+<tr><td>hundred تُختصر</td><td class="en">"hunnerd" أو "hunderd"</td></tr>
+<tr><td>13/30 وأخواتهما</td><td>في الكلام السريع يضيع الفرق، والذي ينقذك هو التشديد: <span class="en">thir-TEEN</span> مقابل <span class="en">THIR-ty</span> ثم السياق</td></tr>
+<tr><td>الأرقام المتشابهة</td><td class="en">fifteen ↔ fifty، sixteen ↔ sixty، seventeen ↔ seventy</td></tr>
+<tr><td>الرقم الأخير يقصر</td><td>ينخفض الصوت في آخر الرقم، فانتبه لآخره</td></tr></table></div>
+<h3>الفروق البريطانية والأمريكية</h3>
+<div class="tbl"><table><tr><th>الموضوع</th><th>أمريكي</th><th>بريطاني</th></tr>
+<tr><td>101</td><td class="en">one hundred one</td><td class="en">one hundred and one</td></tr>
+<tr><td>0</td><td class="en">zero</td><td class="en">zero / nought / nil (مباريات) / oh (هاتف)</td></tr>
+<tr><td>77 في الهاتف</td><td class="en">seven seven</td><td class="en">double seven</td></tr>
+<tr><td>التاريخ</td><td class="en">December nineteenth</td><td class="en">the nineteenth of December</td></tr>
+<tr><td>الطابق الأرضي</td><td class="en">first floor</td><td class="en">ground floor</td></tr>
+<tr><td>الطابق الأول</td><td class="en">second floor</td><td class="en">first floor</td></tr>
+<tr><td>الدقائق</td><td class="en">ten after three / a quarter of four</td><td class="en">ten past three / quarter to four</td></tr>
+<tr><td>2000s</td><td class="en">the two thousands</td><td class="en">the noughties</td></tr>
+<tr><td>الشقة</td><td class="en">apartment</td><td class="en">flat</td></tr>
+<tr><td>الإملاء</td><td class="en">math, program, center, meter</td><td class="en">maths, programme, centre, metre</td></tr>
+<tr><td>الدرجات</td><td>A إلى F وGPA</td><td>percentages وfirst / 2:1 / 2:2</td></tr></table></div>
+<div class="note hi">IELTS يستعمل الإنجليزية البريطانية والأسترالية والأمريكية والكندية وغيرها في الاستماع، وTOEFL تغلب عليه الأمريكية مع لهجات أخرى. تدرّب على الاثنتين: في التمارين استعمل زر «لهجة» لتبديل الصوت.</div>
+<h3>خطة تدريب الاستماع</h3>
+<ol>
+<li>أعد تمارين الاستماع في هذه الصفحة بثلاث سرعات: «أبطأ» ثم عادي ثم «أسرع». لا تنتقل حتى تصيب 9 من 10 في الأسرع.</li>
+<li>اسمع مصدراً حقيقياً عشر دقائق يومياً: نشرات BBC Learning English، بودكاست قصير، أو أخبار على YouTube بترجمة إنجليزية.</li>
+<li>أوقف التسجيل بعد كل جملة فيها رقم، واكتبه، ثم قارن مع النص المكتوب.</li>
+<li>جرّب سرعة 0.75 ثم 1.0 ثم 1.25 في مشغل الفيديو لتعتاد.</li>
+<li>الأرقام التي تخطئ فيها دوّنها في دفتر، وكرّرها بصوت عالٍ (shadowing: ردد خلف المتحدث مباشرة).</li>
+</ol>
+<h3>عبارات الإنقاذ عند ضياع الرقم</h3>
+<ul>
+<li><span class="en">Sorry, was that fifteen or fifty?</span></li>
+<li><span class="en">Could you say that digit by digit?</span> هل تقوله رقماً رقماً؟</li>
+<li><span class="en">Let me read that back: ...</span> دعني أعيده عليك.</li>
+<li><span class="en">Could you spell that out for me?</span></li>
+</ul>
+<div class="note"><b>الخطوة الأخيرة:</b> ادخل «الاختبار المتقدم». هو أربعون سؤالاً من الدروس 10 إلى 17 مع استماع بجمل حقيقية.</div>
+</article>
+<div class="pager"><button class="btn ghost" id="prevL" type="button">الدرس السابق</button><button class="btn ghost" id="doneL" type="button">أنهيت هذا الدرس</button><button class="btn" id="nextL" type="button">الدرس التالي</button></div>
+</section>
+
+<section id="v-drill" class="view" hidden>
+<div id="drillMenu">
+<h1>التمارين</h1>
+<p class="lead">اختر تمريناً: عشرة أسئلة بتصحيح فوري. إذا تجاوزت 90% يُعدّ التمرين متقناً.</p>
+<div id="drillGroups"></div>
+</div>
+<div id="drillRun" hidden></div>
+</section>
+
+<section id="v-exam" class="view" hidden>
+<div id="examIntro">
+<h1>الاختبارات</h1>
+<p class="lead">لا يظهر التصحيح إلا في نهاية كل اختبار. النجاح من 90% (36 من 40).</p>
+<div class="note" id="examBest"></div>
+<div class="dlist">
+<div class="drill"><b>الاختبار الأساسي</b><small>أربعون سؤالاً من الدروس 1 إلى 9: كتابة وقراءة واستماع وترتيبية وأنماط.</small><button class="btn" id="examStart" type="button">ابدأ الأساسي</button></div>
+<div class="drill"><b>الاختبار المتقدم</b><small>أربعون سؤالاً من الدروس 10 إلى 17: هاتف وأسعار ووقت وسنوات وجمل IELTS وعلوم وسفر ودراسة.</small><button class="btn" id="examStart2" type="button">ابدأ المتقدم</button></div>
+</div>
+</div>
+<div id="examRun" hidden></div>
+</section>
+
+</main>
+</div>
+<script>
+var ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+var TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function b1000(n){var p=[],h=Math.floor(n/100),r=n%100;if(h){p.push(ONES[h]+' hundred');if(r)p.push('and');}if(r>=20){var u=r%10;p.push(TENS[Math.floor(r/10)]+(u?'-'+ONES[u]:''));}else if(r>0){p.push(ONES[r]);}return p.join(' ');}
+function toWords(n){n=Math.floor(n);if(n===0)return 'zero';var sc=[[1e12,'trillion'],[1e9,'billion'],[1e6,'million'],[1e3,'thousand']],out=[];for(var i=0;i<sc.length;i++){if(n>=sc[i][0]){out.push(b1000(Math.floor(n/sc[i][0]))+' '+sc[i][1]);n=n%sc[i][0];}}if(n>0){if(out.length&&n<100)out.push('and');out.push(b1000(n));}return out.join(' ');}
+function ordWord(n){var map={one:'first',two:'second',three:'third',five:'fifth',eight:'eighth',nine:'ninth',twelve:'twelfth'};return toWords(n).replace(/([a-z]+)$/,function(m){if(map[m])return map[m];if(/y$/.test(m))return m.slice(0,-1)+'ieth';return m+'th';});}
+function ordAbbr(n){var a=n%100,b=n%10,s='th';if(a<11||a>13){if(b===1)s='st';else if(b===2)s='nd';else if(b===3)s='rd';}return n+s;}
+function fmt(n){return Number(n).toLocaleString('en-US');}
+function latin(s){return String(s).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);});}
+function norm(s){return latin(s).toLowerCase().replace(/[-,]/g,' ').replace(/\band\b/g,' ').replace(/\s+/g,' ').trim();}
+function normDigits(s){return latin(s).replace(/[,\s\-]/g,'');}
+function yearWords(y){var a=Math.floor(y/100),r=y%100;if(y>=2000&&y<=2009)return r?'two thousand '+ONES[r]:'two thousand';if(r===0)return toWords(a)+' hundred';if(r<10)return toWords(a)+' oh '+ONES[r];return toWords(a)+' '+toWords(r);}
+if(typeof module!=='undefined')module.exports={toWords:toWords,ordWord:ordWord,ordAbbr:ordAbbr,norm:norm,normDigits:normDigits,yearWords:yearWords};
+/* [category, prompt, correct, wrong1, wrong2, wrong3, note] */
+var BANK=[
+['year','كيف تُقرأ السنة 1999؟','nineteen ninety-nine','one thousand nine hundred ninety-nine','ninety-nine nineteen','nineteen hundred ninety-nine','نقسم السنة إلى 19 و99.'],
+['year','كيف تُقرأ السنة 1905؟','nineteen oh five','nineteen fifty','ninety-five zero','one thousand nineteen five','الصفر يُقرأ oh بين رقمين.'],
+['year','كيف تُقرأ السنة 2000؟','two thousand','twenty hundred','twenty zero zero','two zero zero zero','السنوات 2000 إلى 2009 تبدأ بـ two thousand.'],
+['year','كيف تُقرأ السنة 2026؟','twenty twenty-six','twenty hundred twenty-six','two hundred twenty-six','twenty twenty sixty','تصح أيضاً two thousand twenty-six.'],
+['year','كيف تُقرأ السنة 1900؟','nineteen hundred','nineteen thousand','one thousand nine','ninety hundred','نقسمها 19 و00 فتصير nineteen hundred.'],
+['time','كيف تُقرأ الساعة 3:15؟','quarter past three','quarter to three','half past three','fifteen to three','past بعد الساعة، وto قبلها.'],
+['time','كيف تُقرأ الساعة 3:45؟','quarter to four','quarter past four','quarter to three','half past four','الباقي ربع ساعة على الرابعة.'],
+['time','كيف تُقرأ الساعة 6:30؟','half past six','half to six','half past seven','six and thirty to','half past = والنصف.'],
+['time','كيف تُقرأ الساعة 7:05؟','seven oh five','seven fifty','seventy five','seven five hundred','الدقائق من 1 إلى 9 تسبقها oh.'],
+['money','كيف يُقرأ $4.99؟','four dollars and ninety-nine cents','four point nine nine dollars','forty-nine ninety dollars','four hundred ninety-nine dollars','الدولارات ثم and ثم السنتات.'],
+['money','كيف يُقرأ 50p؟','fifty pence','five pence','fifteen pence','fifty pences','pence جمع penny ولا تأخذ s إضافية.'],
+['phone','كيف يُقرأ الرقم 555-0199؟','five five five, oh one nine nine','five hundred fifty-five, zero one ninety-nine','fifty-five five, one hundred ninety-nine','five fifty-five zero, nineteen nine','أرقام الهاتف تُقرأ رقماً رقماً.'],
+['phone','كيف يُقرأ 77 في رقم هاتف بريطاني؟','double seven','seven plus seven','twice sevens','seventy seventh','double للرقم المكرر.'],
+['dec','كيف يُقرأ 3.14؟','three point one four','three point fourteen','three comma fourteen','three and fourteen','بعد النقطة نقرأ الأرقام فرادى.'],
+['dec','كيف يُقرأ 0.05؟','zero point zero five','zero point five','zero point fifty','point zero fifty','كل صفر بعد النقطة يُقرأ.'],
+['dec','كيف يُقرأ 25%؟','twenty-five percent','twenty-five percents','twenty-five per cents','twenty-five in hundred','percent لا تأخذ s.'],
+['frac','كيف يُقرأ الكسر 1/2؟','a half','one second','two one','a twice','النصف half.'],
+['frac','كيف يُقرأ الكسر 3/4؟','three quarters','three fours','four threes','three quartered','الربع quarter.'],
+['frac','كيف يُقرأ الكسر 2/3؟','two thirds','two threes','second third','two three','المقام ترتيبي، ويجمع إذا كان البسط أكبر من 1.'],
+['frac','كيف يُقرأ 1 1/2؟','one and a half','one half one','one and half one','one plus two','العدد الصحيح ثم and ثم الكسر.'],
+['math','كيف يُقرأ 7 + 5 = 12؟','seven plus five equals twelve','seven minus five equals twelve','seven times five equals twelve','seven plus five equals twenty','plus للجمع.'],
+['math','كيف يُقرأ 9 × 3 = 27؟','nine times three is twenty-seven','nine divided by three is twenty-seven','nine minus three is twenty-seven','nine plus three is twenty-seven','times للضرب.'],
+['math','كيف يُقرأ 10 ÷ 2 = 5؟','ten divided by two equals five','ten times two equals five','ten minus two equals five','ten plus two equals five','divided by للقسمة.'],
+['math','كيف يُقرأ 5²؟','five squared','five cubed','five doubled','five second','squared للتربيع، وcubed للتكعيب.'],
+['math','كيف يُقرأ √9 = 3؟','the square root of nine is three','the root square of nine is three','the cube root of nine is three','the squared of nine is three','square root الجذر التربيعي.'],
+['mult','ما معنى twice؟','مرّتان','مرة واحدة','ثلاث مرات','نصف','twice = two times.'],
+['mult','ما معنى a dozen؟','اثنا عشر','عشرة','عشرون','مئة','dozen = 12.'],
+['mult','ما معنى half a dozen؟','ستة','اثنا عشر','ثلاثة','خمسة','نصف الدزينة = 6.'],
+['mult','ما معنى triple؟','ثلاثة أضعاف / ثلاثي','مزدوج','مفرد','رباعي','single، double، triple.'],
+['mult','ما الرقم الذي تعبّر عنه البادئة tri- مثل triangle؟','ثلاثة','اثنان','أربعة','خمسة','tri = 3.'],
+['spell','اختر الإملاء الصحيح للرقم 40','forty','fourty','fortie','forthy','forty بلا u.'],
+['spell','اختر الإملاء الصحيح للرقم 15','fifteen','fiveteen','fifthteen','fiftheen','five تصير fif.'],
+['spell','اختر الإملاء الصحيح للرقم 18','eighteen','eightteen','eigthteen','eihteen','t واحدة.'],
+['spell','اختر الإملاء الصحيح للرقم 13','thirteen','threeteen','thirtheen','thirten','three تصير thir.'],
+['spell','اختر الإملاء الصحيح للرقم 80','eighty','eigthy','eightty','eighte','eighty = eight + y مع حذف t الزائدة.'],
+['spell','اختر الإملاء الصحيح للرقم 90','ninety','ninty','nighty','nineity','ninety فيها e.'],
+['spell','اختر الإملاء الصحيح للترتيبي 9','ninth','nineth','ninetth','nintth','نحذف e.'],
+['spell','اختر الإملاء الصحيح للترتيبي 5','fifth','fiveth','fivth','fifeth','ve تصير f.'],
+['spell','اختر الإملاء الصحيح للترتيبي 12','twelfth','twelveth','twelvth','twelfeth','ve تصير f.'],
+['spell','اختر الإملاء الصحيح للترتيبي 8','eighth','eightth','eightd','eigth','eighth: نضيف h فقط.'],
+['rule','اختر الجملة الصحيحة','two hundred people','two hundreds people','two hundred of people','two hundreds of people','لا s بعد رقم محدد.'],
+['rule','اكمل: There were ___ of people at the match.','hundreds','hundred','two hundred','a hundreds','غير المحدد: hundreds of.'],
+['rule','اختر الصحيح','ten thousand','ten thousands','ten of thousand','tenth thousand','thousand لا تجمع بعد رقم.'],
+['rule','كيف يُقرأ 101 بالبريطانية؟','one hundred and one','one hundred one hundred','one hundred-one','hundred and one one','and بعد hundred.'],
+['rule','أين يقع التشديد في thirty؟','على المقطع الأول THIR-ty','على الأخير thir-TY','THIR-teen','thir-TEEN','thirty أوله مشدد، وthirteen آخره.'],
+['rule','كيف تكتب ترتيبي 22 مختصراً؟','22nd','22th','22rd','22st','ينتهي بـ 2 فتأخذ nd.'],
+['rule','كيف تكتب ترتيبي 12 مختصراً؟','12th','12nd','12st','12rd','11 و12 و13 استثناء.']
+];
+BANK=BANK.concat([
+['decade','كيف تُقرأ the 1990s؟','the nineteen nineties','the one thousand nine hundred ninety','the nineteen ninety','the ninety nineteens','العقد: السنة بدون الرقم الأخير ثم nineties.'],
+['decade','كيف تُقرأ the 2010s؟','the twenty tens','the two thousand tenth','the twenty ten one','the two ten','نقسم 20|10 ثم نضيف s.'],
+['decade','أي كتابة صحيحة للعقد التسعيني؟','the 1990s','the 1990\'s','the 1990es','the 1990th','نضيف s بلا فاصلة عليا.'],
+['decade','ما المقصود بـ in the late 1990s؟','حوالي 1997–1999','حوالي 1990–1992','حوالي 1994–1996','حوالي 2000–2002','late = نهاية العقد، mid = وسطه، early = بدايته.'],
+['decade','أي جملة صحيحة لوصف شخص عمره 25؟','a twenty-five-year-old student','a twenty-five-years-old student','a twenty-five years old student','a twenty-fifth-year student','قبل الاسم: مفرد بالشرطات.'],
+['decade','ما معنى She is in her thirties؟','عمرها بين 30 و39','عمرها 13','عمرها 30 بالضبط','عمرها 3','in her thirties = العقد الثالث من عمرها.'],
+['decade','في أي قرن تقع السنة 1850؟','the nineteenth century','the eighteenth century','the twentieth century','the eighteen-fiftieth century','السنوات 1801–1900 هي القرن التاسع عشر.'],
+['decade','ماذا تعني AD في التاريخ؟','بعد الميلاد','قبل الميلاد','قبل الظهر','قبل الهجرة','AD = بعد الميلاد، وBC قبله.'],
+['meas','كيف يُقرأ 5\'10" للطول؟','five foot ten','five point ten feet','fifty ten inches','five ten feets','في الكلام نقول five foot ten.'],
+['meas','كيف يُقرأ 2.5 kg؟','two point five kilograms','two five kilograms','twenty-five kilogram','two and five kilos','النقطة العشرية تُقرأ point.'],
+['meas','كيف يُقرأ 60 mph؟','sixty miles per hour','sixty meters per hour','sixty miles on hour','sixty mile per hours','mph = miles per hour.'],
+['meas','كيف يُقرأ 25°C؟','twenty-five degrees Celsius','twenty-five Celsius degree','twenty-five degrees Fahrenheit','two five degrees C','Celsius بالمئوية وFahrenheit بالفهرنهايت.'],
+['meas','أي جملة صحيحة؟','a two-hour flight','a two-hours flight','a two hour\'s flight','a flight two-hour','المفرد مع الشرطة قبل الاسم.'],
+['meas','كم سنتيمتراً تقريباً في بوصة واحدة؟','2.54','25.4','0.254','12','1 inch = 2.54 cm.'],
+['meas','كيف يُقرأ -5°C؟','minus five degrees Celsius','five below minus','five negatives Celsius','less than five Celsius','minus أو negative أو five below zero.'],
+['meas','ماذا تعني البادئة kilo-؟','ألف','مئة','مليون','جزء من ألف','kilo = 1000.'],
+['meas','ماذا تعني البادئة milli-؟','جزء من ألف','ألف','مليون','جزء من مئة','milli = 1/1000.'],
+['meas','كيف يُقرأ 500 ml؟','five hundred milliliters','five hundred millimeters','fifty milliliters','five hundred meters long','ml = milliliter (حجم) وmm = millimeter (طول).'],
+['range','كيف يُقرأ -7؟','minus seven','less seven','seven below minus','dash seven','minus أو negative.'],
+['range','أي تعبير يعني "حوالي"؟','roughly','at most','up to','exactly','roughly = approximately = about.'],
+['range','أي تعبير يعني "على الأكثر"؟','at most','at least','nearly','just over','at most = أقصى حد.'],
+['range','أكمل: There were ___ than ten students.','fewer','less','littler','smaller','fewer مع المعدود.'],
+['range','أي جملة صحيحة؟','between 10 and 20','between 10 to 20','between 10 until 20','between 10 and to 20','between مع and، وfrom مع to.'],
+['range','ماذا تعني one in five؟','واحد من كل خمسة (20%)','خمسة من كل واحد','واحد وخمسة','واحد من خمسين','one in five = 20%.'],
+['range','ماذا تعني doubled؟','صار ضعف ما كان (×2)','نقص إلى النصف','زاد بمقدار اثنين','تضاعف أربع مرات','double = ضعف.'],
+['range','كيف تُقرأ نتيجة المباراة 0-0 بالبريطانية؟','nil-nil','love-love','oh-oh all','zero or zero','nil في كرة القدم، love في التنس.'],
+['range','أي جملة صحيحة في وصف رقم؟','The figure rose from 10 to 15.','The figure rose from 10 by 15.','The figure rose by 10 to 15 from.','The figure rose from 10 until 15.','from X to Y.'],
+['range','ماذا تعني rose by 5؟','ارتفع بمقدار 5','ارتفع إلى 5','ارتفع من 5','ارتفع 5 مرات','by = مقدار الفرق، to = القيمة النهائية.'],
+['travel','كيف تُقرأ الغرفة 305؟','three oh five','thirty-five','three hundred five','three zero five hundred','الغرفة تُقرأ بنمط الهاتف عادة.'],
+['travel','في بريطانيا ما الطابق الذي يسمّى ground floor؟','الطابق الأرضي','الطابق الأول','الطابق تحت الأرض','الطابق الأخير','ground = الأرضي، وfirst فوقه.'],
+['travel','الطابق الثاني الأمريكي يساوي بريطانياً:','first floor','second floor','ground floor','third floor','أمريكا تبدأ العد من الأرضي كطابق أول.'],
+['travel','كيف تُقرأ Seat 14A؟','seat fourteen A','seat one four A','seat fourteenth A','seat forty A','الرقم عادي والحرف مفرد.'],
+['travel','ماذا يعني 12 p.m.؟','الظهر','منتصف الليل','الثانية عشرة صباحاً','السادسة مساء','12 p.m. = noon، 12 a.m. = midnight.'],
+['travel','كيف يُقرأ $12.50؟','twelve fifty','twelve and fifty dollars','one two five oh','twelve point fifty dollars','يُقرأ غالباً twelve fifty.'],
+['travel','كيف يُقرأ الرمز البريدي الأمريكي 10001؟','one oh oh oh one','ten thousand one','ten oh oh one','one thousand and one','الرموز البريدية تُقرأ رقماً رقماً.'],
+['travel','كيف تُقرأ الساعة 18:40 في جدول قطارات أوروبي؟','eighteen forty','eight forty p.m.','eighteen point forty','one eight forty hundred','الجداول بنظام 24 ساعة: 18 تعني السادسة مساء.'],
+['travel','كيف تسأل المتحدث أن يعيد الرقم؟','Could you repeat that number, please?','Please say again the number.','What you said number?','Repeat the numbers for me now.','طلب مهذب ونحو صحيح.'],
+['travel','ماذا تعني 20% tip؟','بقشيش 20 بالمئة','خصم 20 بالمئة','ضريبة 20 بالمئة','دفعة أولى 20 بالمئة','tip = بقشيش، discount = خصم.'],
+['study','كيف يُقرأ GPA 3.5؟','three point five','three and five','thirty-five','three fifth','العشرية تُقرأ point.'],
+['study','كيف يُقرأ رمز المقرر CS 101؟','C S one oh one','C S one hundred one','C S ten one','C S one zero one hundred','رمز المقرر حروف ثم رقم بنمط الهاتف.'],
+['study','كيف يُقرأ $25,000 a year؟','twenty-five thousand dollars a year','twenty-five hundred dollars a year','two five thousand dollars a year','twenty five of thousand dollars year','الألف thousand بدون s.'],
+['study','ماذا يعني credit hours؟','الساعات المعتمدة للمقرر','ساعات المحاضرة اليومية','ساعات المكتبة','ساعات الراحة','credit = ساعة معتمدة.'],
+['study','ما معنى first-class degree في بريطانيا؟','تقدير ممتاز (70% فأكثر)','تقدير مقبول','رسوب','درجة الصف الأول فقط','first-class أعلى تصنيف.'],
+['study','ما معنى 2:1 degree؟','تقدير جيد جداً (upper second)','تقدير ممتاز','تقدير مقبول','رسوب','two-one = upper second.'],
+['study','كيف تُقرأ 1,200 pounds a month في الكلام؟','twelve hundred pounds a month','one two zero zero pounds a month','twelve thousand pounds a month','one hundred twenty pounds a month','المبالغ حتى 9,999 تُقرأ بالمئات أحياناً.'],
+['study','أي جملة صحيحة؟','a three-bedroom flat','a three-bedrooms flat','a three bedrooms\' flat','a flat three-bedroom','المفرد قبل الاسم.'],
+['study','ماذا تعني weighs 40% of the grade؟','يشكل 40% من الدرجة النهائية','ينقص 40% من الدرجة','يستغرق 40 دقيقة','يحتاج 40 كلمة','weigh = يزن في احتساب الدرجة.'],
+['study','كيف تُقرأ الفترة 2026-27 للسنة الدراسية؟','twenty twenty-six to twenty-seven','two thousand twenty-six minus twenty-seven','twenty-six twenty-seven hundred','two zero two six to two seven','تُقرأ كسنة ثم to ثم الرقمين الأخيرين.']
+]);
+BANK=BANK.concat([
+['ielts','كم عدد أسئلة قسم Listening في IELTS؟','40','30','20','60','أربعة أجزاء كل جزء 10 أسئلة.'],
+['ielts','كم الحد الأدنى لكلمات Writing Task 2 في IELTS؟','250','150','350','100','Task 1: 150 كلمة، وTask 2: 250 كلمة.'],
+['ielts','كيف تُقرأ درجة IELTS 6.5؟','band six point five','band sixty-five','band six and five','six fifty band','النصف يُقرأ point five.'],
+['ielts','المتحدث قال: thirteen... sorry, thirty. ماذا تكتب؟','30','13','31','3','اكتب التصحيح الأخير.'],
+['ielts','كيف تكتب جواب "two hundred and fifty" في فراغ يطلب رقماً؟','250','two fifty','2 and 50','200 50','الأرقام بالأرقام تحفظ الكلمات.'],
+['ielts','كيف يُقرأ 07700 in a UK phone number؟','oh seven seven double oh','zero seven seven hundred','seven thousand seven hundred','oh seven seventy-seven','double oh = صفران متتاليان.'],
+['ielts','أي فعل يعني "وصل إلى القمة"؟','peaked','plunged','leveled off','fluctuated','peak = قمة.'],
+['ielts','أي جملة صحيحة في Task 1؟','The figure doubled from 20 to 40.','The figure doubled from 20 by 40.','The figure doubled to 20 from 40.','The figure doubled until 40.','from ... to ...'],
+['ielts','ماذا تعني remained stable at 40%؟','بقي ثابتاً عند 40%','انخفض إلى 40%','ارتفع بمقدار 40%','تذبذب حول 40%','stable = ثابت.'],
+['ielts','ماذا تعني a threefold increase؟','زيادة بثلاثة أضعاف','زيادة بمقدار ثلاثة','انخفاض بالثلث','زيادة 3%','-fold = أضعاف.'],
+['ielts','ماذا تعني just under a third؟','أقل بقليل من الثلث','أكثر بقليل من الثلث','ثلث تماماً','ثلاثة أضعاف','just under = أقل بقليل.'],
+['ielts','التعليمة NO MORE THAN TWO WORDS AND/OR A NUMBER. أي جواب مقبول؟','45 minutes','around 45 minutes or so','it takes 45 minutes','roughly 45 whole minutes','45 minutes = رقم وكلمة واحدة، والباقي أكثر من الحد.'],
+['ielts','كيف تُقرأ درجة TOEFL الجديدة 4.5؟','band four point five','four and fifty','forty-five band','four five hundred','درجة من 1 إلى 6 بنصف درجة.'],
+['ielts','كيف تُقرأ درجة TOEFL القديمة 95/120؟','ninety-five out of one hundred and twenty','ninety-five over one twenty','nine five by twelve zero','ninety-five from one two zero','out of للمجموع.'],
+['sci','كيف يُقرأ 3 × 10⁸؟','three times ten to the eighth','three ten eight','three multiplied ten eighth','three times eight tens','ten to the eighth = 10⁸.'],
+['sci','كيف يُقرأ 10⁻³؟','ten to the minus three','ten minus three','ten three negative','three tens below','الأس السالب: to the minus.'],
+['sci','كم صفراً في billion بالنظام الحديث؟','9','6','12','15','billion = 10⁹.'],
+['sci','كم صفراً في trillion؟','12','9','15','18','trillion = 10¹².'],
+['sci','ماذا تعني البادئة nano-؟','10⁻⁹ (جزء من مليار)','10⁻⁶','10⁻³','10⁹','nano = 10⁻⁹.'],
+['sci','ماذا تعني البادئة micro-؟','10⁻⁶ (جزء من مليون)','10⁻⁹','10⁻³','10⁶','micro = 10⁻⁶.'],
+['sci','كيف يُقرأ x² + 2x = 0؟','x squared plus two x equals zero','x two plus two x equals zero','x second plus two x is zero','x to two plus two times x is zero','squared للتربيع.'],
+['sci','كيف يُقرأ H₂O؟','H two O','H second O','H twice O','H O two','الأرقام المنخفضة تُقرأ رقماً بعد الرمز.'],
+['sci','كيف يُقرأ p < 0.05؟','p is less than zero point oh five','p is smaller zero five','p less zero point five hundred','p lower than point fifty','less than للمقارنة.'],
+['sci','ما معنى standard deviation؟','الانحراف المعياري','المتوسط','الوسيط','المنوال','mean متوسط، median وسيط، mode منوال.'],
+['sci','ماذا تعني an order of magnitude؟','عشرة أضعاف','ضعفان','ألف ضعف','مئة ضعف','three orders of magnitude = ألف ضعف.'],
+['sci','كيف يُقرأ 0 K؟','zero kelvin','zero degrees kelvin','zero K degree','zero kay','kelvin بلا degrees.'],
+['sci','كيف يُقرأ 9.8 m/s²؟','nine point eight meters per second squared','nine eight meters second squared','nine point eight meters seconds twice','ninety-eight meters per second','squared للتربيع.'],
+['sci','ما معنى n = 120 في بحث؟','حجم العينة 120','المتوسط 120','عدد الأخطاء 120','النسبة 120%','n حجم العينة.'],
+['ukus','كيف تُقرأ 101 بالأمريكية؟','one hundred one','one hundred and one','a hundred and one','hundred one one','الأمريكية تحذف and غالباً.'],
+['ukus','أي صوت أقرب لـ twenty في الكلام الأمريكي السريع؟','twenny','twenty-tea','tuenty','twanty','t بين صوتين تتحول إلى صوت خفيف.'],
+['ukus','أي تعبير يخص الهاتف البريطاني فقط؟','double seven','seven seven','twice seven','seven by seven','double للمتكرر في بريطانيا.'],
+['ukus','أي تاريخ بريطاني؟','the nineteenth of December','December nineteenth','December the nineteen','nineteen December of','البريطاني يبدأ باليوم.'],
+['ukus','كيف يُكتب بالبريطانية الإملاء الصحيح؟','centre','center','sentre','centré','centre في بريطانيا وcenter في أمريكا.'],
+['ukus','ماذا يعني fortnight؟','أسبوعان','شهر','أسبوع','ثلاثة أيام','fortnight بريطانية.'],
+['ukus','أي كلمة تعني الشقة بريطانياً؟','flat','apartment','dorm','lease','flat بريطانية، apartment أمريكية.'],
+['ukus','ما معنى nought؟','صفر بريطاني','واحد','لا شيء مطلقاً','عدد سالب','nought = zero بريطانية.'],
+['ukus','أي عبارة تنقذك عندما لا تسمع الرقم؟','Sorry, was that fifteen or fifty?','Say again number, bad hearing.','What is this number?','I no understand.','سؤال محدد ومهذب.'],
+['ukus','ماذا يعني digit by digit؟','رقماً رقماً','رقمان رقمان','من اليمين','بالأرقام الكبيرة','اطلب ذلك مع الأرقام الطويلة.']
+]);
+var MEM={};
+function lsGet(k,d){try{var v=localStorage.getItem(k);if(v!==null)return JSON.parse(v);}catch(e){}return (k in MEM)?MEM[k]:d;}
+function lsSet(k,v){MEM[k]=v;try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(0,i),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+var HAS_SPEECH='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+var VOICE=null,ACC=lsGet('nm_acc','en-US');
+function pickVoice(){if(!HAS_SPEECH)return;var v=speechSynthesis.getVoices()||[],re=new RegExp('^'+ACC.replace('-','[-_]'),'i');VOICE=v.filter(function(x){return re.test(x.lang);})[0]||v.filter(function(x){return /^en/i.test(x.lang);})[0]||null;}
+if(HAS_SPEECH){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice;}catch(e){}}
+function speak(t,mode){if(!HAS_SPEECH){toast('هذا المتصفح لا يدعم النطق الصوتي');return false;}try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=ACC;u.rate=mode==='slow'?0.6:(mode==='fast'?1.2:0.88);if(VOICE)u.voice=VOICE;speechSynthesis.speak(u);return true;}catch(e){return false;}}
+function setAcc(a){ACC=a;lsSet('nm_acc',a);pickVoice();}
+function accLabel(){return 'لهجة: '+(ACC==='en-GB'?'بريطاني':'أمريكي');}
+var toastT=null;
+function toast(m){var t=$('#toast');if(!t){t=document.createElement('div');t.id='toast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:.6rem 1rem;border-radius:.5rem;z-index:20;max-width:90%';document.body.appendChild(t);}t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true;},2600);}
+
+function cell(d,w,say){return '<button type="button" class="cell" data-say="'+esc(say||w)+'"><span class="d">'+esc(d)+'</span><span class="w">'+esc(w)+'</span></button>';}
+function renderGrids(){$$('[data-render]').forEach(function(el){var t=el.dataset.render,h='',i;
+if(t==='range'){for(i=+el.dataset.a;i<=+el.dataset.b;i++)h+=cell(i,toWords(i));}
+else if(t==='list'){el.dataset.nums.split(',').forEach(function(n){n=+n;h+=cell(fmt(n),toWords(n));});}
+else if(t==='ord'){for(i=+el.dataset.a;i<=+el.dataset.b;i++)h+=cell(ordAbbr(i),ordWord(i));}
+else if(t==='pairs'){for(i=13;i<=19;i++){var u=(i-10)*10;h+=cell(i,toWords(i))+cell(u,toWords(u));}}
+el.innerHTML=h;});}
+
+function bindTools(){
+var cv=$('#cv'),co=$('#cvOut'),od=$('#od'),oo=$('#odOut');
+function num(el,max){var n=parseInt(normDigits(el.value),10);return (isNaN(n)||n<0||n>max)?null:n;}
+function upC(){var n=num(cv,999999999999);co.textContent=n===null?'اكتب رقماً بين 0 و 999,999,999,999':fmt(n)+' = '+toWords(n);}
+function upO(){var n=num(od,999999);oo.textContent=n===null?'اكتب رقماً بين 0 و 999,999':ordAbbr(n)+' = '+ordWord(n);}
+cv.addEventListener('input',upC);od.addEventListener('input',upO);upC();upO();
+$('#cvSay').addEventListener('click',function(){var n=num(cv,999999999999);if(n!==null)speak(toWords(n));});
+}
+
+document.addEventListener('click',function(e){
+var c=e.target.closest('[data-say]');if(c){speak(c.dataset.say);return;}
+var en=e.target.closest('.lesson .en');if(en&&!en.closest('th'))speak(en.textContent);
+var go=e.target.closest('[data-go]');if(go)goTo(go.dataset.go);
+var ch=e.target.closest('[data-l]');if(ch)showLesson(+ch.dataset.l);
+});
+
+var curL=lsGet('nm_cur',0),doneL=lsGet('nm_lessons',[]);
+function showLesson(i){var n=$$('.lesson').length;curL=Math.max(0,Math.min(n-1,i));lsSet('nm_cur',curL);
+$$('.lesson').forEach(function(a,k){a.hidden=k!==curL;});
+$('#lessonNav').innerHTML=$$('.lesson').map(function(a,k){return '<button type="button" class="chip'+(doneL.indexOf(a.id)>=0?' done':'')+'" role="tab" aria-current="'+(k===curL)+'" data-l="'+k+'">'+(k+1)+'. '+esc(a.dataset.title)+'</button>';}).join('');
+var id=$$('.lesson')[curL].id;$('#doneL').textContent=doneL.indexOf(id)>=0?'ألغِ علامة الإنهاء':'أنهيت هذا الدرس';
+$('#prevL').disabled=curL===0;$('#nextL').disabled=curL===n-1;}
+function bindPager(){
+$('#prevL').addEventListener('click',function(){showLesson(curL-1);window.scrollTo(0,0);});
+$('#nextL').addEventListener('click',function(){showLesson(curL+1);window.scrollTo(0,0);});
+$('#doneL').addEventListener('click',function(){var id=$$('.lesson')[curL].id,k=doneL.indexOf(id);if(k>=0)doneL.splice(k,1);else doneL.push(id);lsSet('nm_lessons',doneL);showLesson(curL);});}
+
+var PLAN=[
+['الخطوة 1 · 30 د','الدرسان 1 و2: من 0 إلى 99. احفظ الجداول واستمع لكل رقم.','learn:0'],
+['الخطوة 2 · 30 د','تمارين: كتابة 0–20 ثم تمييز 13/30 ثم استماع 0–99.','drill:n2w-20'],
+['الخطوة 3 · 30 د','الدرس 3: المئات والآلاف والملايين مع المحوّل.','learn:2'],
+['الخطوة 4 · 30 د','تمارين الأرقام الكبيرة: كتابة وقراءة واستماع.','drill:n2w-k'],
+['الخطوة 5 · 15 د','استراحة 15 دقيقة.',''],
+['الخطوة 6 · 30 د','الدرسان 4 و5: الترتيبية والكسور والعشرية.','learn:3'],
+['الخطوة 7 · 30 د','تمارين الترتيبية.','drill:ord-w'],
+['الخطوة 8 · 30 د','الدرسان 6 و7: السنوات والوقت والمال والهاتف والحساب.','learn:5'],
+['الخطوة 9 · 30 د','تمارين الأنماط الخاصة: سنوات ووقت ومال.','drill:p-year'],
+['الخطوة 10 · 30 د','الدرسان 8 و9: المضاعفات والأخطاء الشائعة.','learn:7'],
+['الخطوة 11 · 30 د','مراجعة أخطائي وتمرين الإملاء.','drill:review'],
+['الخطوة 12 · 30 د','الاختبار النهائي. الهدف 90%.','exam'],
+['الخطوة 13 · 30 د','الدرسان 10 و11: العقود والأعمار والقرون، ثم القياسات والوحدات.','learn:9'],
+['الخطوة 14 · 30 د','تمارين العقود والأعمار والقياسات، ثم تمرين السالب والتقريب والمدى.','drill:p-age'],
+['الخطوة 15 · 30 د','الدرسان 12 و13: السالب والتقريب والمدى، ثم أرقام السفر.','learn:11'],
+['الخطوة 16 · 30 د','تمارين السفر، ثم استماع أرقام الهاتف.','drill:p-travel'],
+['الخطوة 17 · 30 د','الدرس 14: الدراسة في الخارج (المعدل والرسوم والسكن).','learn:13'],
+['الخطوة 18 · 30 د','تمارين الدراسة في الخارج، ثم استماع الأسعار والوقت.','drill:p-study'],
+['الخطوة 19 · 45 د','الدرس 15: IELTS وTOEFL (الصيغة والدرجات وفخاخ الاستماع وكتابة Task 1).','learn:14'],
+['الخطوة 20 · 30 د','تمارين IELTS وجمل الاستماع بأسلوب IELTS. أعدها حتى 90%.','drill:lis-ielts'],
+['الخطوة 21 · 30 د','الدرس 16: العلوم والرياضيات والأعداد الكبيرة جداً.','learn:15'],
+['الخطوة 22 · 20 د','تمارين العلوم والرياضيات.','drill:p-sci'],
+['الخطوة 23 · 30 د','الدرس 17: الكلام الحقيقي والفروق البريطانية والأمريكية، مع تبديل اللهجة والسرعة.','learn:16'],
+['الخطوة 24 · 30 د','تمرين البريطاني والأمريكي ثم استماع السنوات والأعداد العشرية.','drill:p-uk'],
+['الاختبار المتقدم','الاختبار المتقدم: 40 سؤالاً من الدروس 10 إلى 17. الهدف 90%.','exam'],
+['غداً · 10 د','عشر دقائق: استماع 0–99 ثم الخلط العشوائي، لتثبيت ما تعلمته.','drill:mix']];
+var planDone=lsGet('nm_plan',[]);
+function renderPlan(){$('#planList').innerHTML=PLAN.map(function(p,i){var d=planDone.indexOf(i)>=0;return '<li><input type="checkbox" id="pl'+i+'" data-p="'+i+'"'+(d?' checked':'')+'><div style="flex:1;min-width:0"><time>'+p[0]+'</time><label for="pl'+i+'" class="'+(d?'done':'')+'">'+esc(p[1])+'</label></div>'+(p[2]?'<button class="btn ghost" type="button" data-go="'+p[2]+'">افتح</button>':'')+'</li>';}).join('');
+$$('[data-p]').forEach(function(c){c.addEventListener('change',function(){var i=+c.dataset.p,k=planDone.indexOf(i);if(c.checked&&k<0)planDone.push(i);if(!c.checked&&k>=0)planDone.splice(k,1);lsSet('nm_plan',planDone);renderPlan();});});}
+
+var VIEWS=['plan','learn','drill','exam'];
+function route(){var h=(location.hash||'').replace('#','');if(VIEWS.indexOf(h)<0)h='plan';
+VIEWS.forEach(function(v){$('#v-'+v).hidden=v!==h;});
+$$('#tabs a').forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+h?'page':'false');});
+if(h==='plan'){renderPlan();renderProgress();}
+if(h==='learn')showLesson(curL);
+if(h==='drill'&&!RUN)renderDrillMenu();
+if(h==='exam'&&!EXAM)renderExamIntro();}
+function goTo(t){var p=t.split(':');var view=p[0]==='exam'?'exam':p[0];
+if(p[0]==='learn')showLesson(+p[1]);
+if(location.hash==='#'+view)route();else location.hash='#'+view;
+if(p[0]==='drill')startDrill(p[1]);
+window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+function bigRnd(lo,hi){var n=rnd(lo,hi),L=String(n).length;if(L>2&&Math.random()<0.5){var p=Math.pow(10,rnd(1,L-1));n=Math.max(lo,Math.round(n/p)*p);}return Math.min(n,hi);}
+function qN2W(lo,hi){var n=bigRnd(lo,hi);return {mode:'words',prompt:'اكتب هذا الرقم بالكلمات',big:fmt(n),answer:toWords(n),note:'',say:toWords(n)};}
+function qW2N(lo,hi){var n=bigRnd(lo,hi);return {mode:'digits',prompt:'اكتب هذا الرقم بالأرقام',big:toWords(n),answer:String(n),note:'',say:toWords(n)};}
+function qLis(lo,hi){var n=bigRnd(lo,hi);return {mode:'digits',prompt:'استمع واكتب الرقم بالأرقام',listen:true,answer:String(n),note:'سمعت: '+toWords(n),say:toWords(n)};}
+function qTeen(){var t=rnd(3,9),a=t+10,b=t*10,s=Math.random()<0.5?a:b;return {mode:'mc',prompt:'استمع: أي رقم سمعت؟',listen:true,options:shuffle([String(a),String(b)]),answer:String(s),note:'التشديد في teen على آخر الكلمة، وفي ty على أولها.',say:toWords(s)};}
+function qOrd(){var n=rnd(1,Math.random()<0.6?31:100);if(Math.random()<0.5)return {mode:'words',prompt:'اكتب الترتيبي بالكلمات',big:ordAbbr(n),answer:ordWord(n),note:'',say:ordWord(n)};return {mode:'raw',prompt:'اكتب الاختصار بالأرقام، مثل 3rd',big:ordWord(n),answer:ordAbbr(n),note:'',say:ordWord(n)};}
+function mcFrom(b){return {mode:'mc',cat:b[0],prompt:b[1],options:shuffle([b[2],b[3],b[4],b[5]]),answer:b[2],note:b[6]||'',say:/^[A-Za-z0-9]/.test(b[2])&&b[0]!=='spell'?b[2]:null};}
+function qBank(cats){var p=BANK.filter(function(b){return !cats||cats.indexOf(b[0])>=0;});return mcFrom(p[rnd(0,p.length-1)]);}
+function qMix(){var f=[function(){return qN2W(0,99);},function(){return qN2W(100,999999);},function(){return qW2N(0,9999);},function(){return qLis(0,999);},qTeen,qOrd,qPrice,qTimeL,qYearL,function(){return qBank();},function(){return qBank();}];return f[rnd(0,f.length-1)]();}
+
+function dsay(s){return s.split('').map(function(d){return d==='0'?'oh':ONES[+d];}).join(' ');}
+function hm(h,m){return h+':'+(m<10?'0'+m:m);}
+function qPhone(){var g=[rnd(2,9)+''+rnd(0,9)+rnd(0,9),rnd(2,9)+''+rnd(0,9)+rnd(0,9),''+rnd(0,9)+rnd(0,9)+rnd(0,9)+rnd(0,9)];return {mode:'digits',raw:true,prompt:'استمع واكتب رقم الهاتف (10 أرقام)',listen:true,answer:g.join(''),note:'سمعت: '+g.join('-'),say:g.map(dsay).join(', ')};}
+function qPrice(){var cur=[['$','dollars','cents'],['£','pounds','pence'],['€','euros','cents']][rnd(0,2)],d=rnd(1,Math.random()<0.3?950:99),c=[0,5,10,15,20,25,30,40,45,50,75,80,95,99][rnd(0,13)];if(Math.random()<0.2)c=0;var ans=c?d+'.'+(c<10?'0'+c:c):String(d),u=d===1?cur[1].replace(/s$/,''):cur[1],say=toWords(d)+' '+u+(c?' and '+toWords(c)+' '+cur[2]:'');if(c&&Math.random()<0.5)say=toWords(d)+' '+(c<10?'oh '+ONES[c]:toWords(c));return {mode:'price',prompt:'استمع واكتب المبلغ بالأرقام (بدون رمز العملة)',listen:true,answer:ans,note:'سمعت: '+say+' = '+cur[0]+ans,say:say};}
+function timeSay(h,m){var n=ONES[h%12+1];if(m===0)return ONES[h]+" o'clock";if(m===15)return 'quarter past '+ONES[h];if(m===30)return 'half past '+ONES[h];if(m===45)return 'quarter to '+n;if(m===5||m===10||m===20)return toWords(m)+' past '+ONES[h];if(m===40||m===50||m===55)return toWords(60-m)+' to '+n;return ONES[h]+' '+(m<10?'oh '+ONES[m]:toWords(m));}
+function qTimeL(){var h=rnd(1,12),m=[0,5,10,15,20,30,40,45,50,55,rnd(1,59)][rnd(0,10)],say=timeSay(h,m)+(Math.random()<0.5?' p.m.':' a.m.');return {mode:'time',prompt:'استمع واكتب الوقت بصيغة 3:45 (بدون a.m. أو p.m.)',listen:true,answer:hm(h,m),note:'سمعت: '+say,say:say};}
+function qYearL(){var y=[rnd(1100,1999),rnd(1900,1999),rnd(2000,2029),rnd(2000,2029)][rnd(0,3)];return {mode:'digits',raw:true,prompt:'استمع واكتب السنة بالأرقام',listen:true,answer:String(y),note:'سمعت: '+yearWords(y),say:yearWords(y)};}
+function qDecL(){var a=rnd(0,99),b=rnd(1,Math.random()<0.5?9:99),bs=String(b);if(b<10&&Math.random()<0.4)bs='0'+b;var say=toWords(a)+' point '+bs.split('').map(function(d){return d==='0'?'zero':ONES[+d];}).join(' ');return {mode:'digits',raw:true,prompt:'استمع واكتب العدد العشري بالأرقام',listen:true,answer:a+'.'+bs,note:'سمعت: '+say,say:say};}
+function qIelts(){var t=rnd(0,5),s,a,mn=['January','March','May','June','September','October','November'];
+if(t===0){var rm=''+rnd(1,9)+rnd(0,9)+rnd(0,9),fl=rnd(2,9);s='Your class is in room '+dsay(rm)+' on the '+ordWord(fl)+' floor.';a=[['اكتب رقم الغرفة','digits',rm,1],['اكتب رقم الطابق بالأرقام','digits',String(fl)]];}
+else if(t===1){var p=rnd(3,40),c=[0,50,25,75][rnd(0,3)],age=rnd(5,16);s='Tickets cost '+toWords(p)+' pounds'+(c?' '+toWords(c):'')+', and children under '+toWords(age)+' go free.';a=[['اكتب سعر التذكرة بالأرقام','price',c?p+'.'+c:String(p)],['اكتب العمر','digits',String(age)]];}
+else if(t===2){var g=rnd(2,60),h=rnd(1,12),m=[0,15,30,45][rnd(0,3)];s='The flight leaves from gate '+toWords(g)+', and boarding starts at '+ONES[h]+(m?' '+toWords(m):" o'clock")+'.';a=[['اكتب رقم البوابة','digits',String(g)],['اكتب وقت الصعود بصيغة 7:30','time',hm(h,m)]];}
+else if(t===3){var pop=bigRnd(1000,999999),yr=rnd(1800,1999);s='The town has a population of '+toWords(pop)+', and the university was founded in '+yearWords(yr)+'.';a=[['اكتب عدد السكان بالأرقام','digits',String(pop)],['اكتب سنة التأسيس','digits',String(yr),1]];}
+else if(t===4){var fee=rnd(2,40)*100,dd=rnd(1,28);s='The course fee is '+toWords(fee)+' pounds per semester, and the deadline is the '+ordWord(dd)+' of '+mn[rnd(0,6)]+'.';a=[['اكتب الرسوم بالأرقام','digits',String(fee)],['اكتب يوم الموعد النهائي (رقم فقط)','digits',String(dd)]];}
+else{var ph=''+rnd(2,9)+rnd(0,9)+rnd(0,9)+rnd(0,9)+rnd(0,9)+rnd(0,9)+rnd(0,9),pc=rnd(5,50);s='Call us on '+dsay(ph.slice(0,3))+', '+dsay(ph.slice(3))+'. Students get '+toWords(pc)+' percent off.';a=[['اكتب رقم الهاتف','digits',ph,1],['اكتب نسبة الخصم (رقم فقط)','digits',String(pc)]];}
+var k=a[rnd(0,a.length-1)];return {mode:k[1],prompt:'استمع: '+k[0],listen:true,raw:!!k[3],answer:k[2],note:'الجملة: '+s,say:s};}
+function pickBank(c,n){return shuffle(BANK.filter(function(b){return b[0]===c;})).slice(0,n).map(mcFrom);}
+var DRILLS=[
+{id:'n2w-20',g:'رقم ← كلمات',n:'من 0 إلى 20',gen:function(){return qN2W(0,20);}},
+{id:'n2w-99',g:'رقم ← كلمات',n:'من 21 إلى 99',gen:function(){return qN2W(21,99);}},
+{id:'n2w-h',g:'رقم ← كلمات',n:'المئات 100–999',gen:function(){return qN2W(100,999);}},
+{id:'n2w-k',g:'رقم ← كلمات',n:'الآلاف حتى 999,999',gen:function(){return qN2W(1000,999999);}},
+{id:'n2w-m',g:'رقم ← كلمات',n:'الملايين والمليارات',gen:function(){return qN2W(1000000,999999999999);}},
+{id:'w2n-99',g:'كلمات ← رقم',n:'من 0 إلى 99',gen:function(){return qW2N(0,99);}},
+{id:'w2n-h',g:'كلمات ← رقم',n:'المئات 100–999',gen:function(){return qW2N(100,999);}},
+{id:'w2n-k',g:'كلمات ← رقم',n:'آلاف وملايين',gen:function(){return qW2N(1000,999999999);}},
+{id:'lis-teen',g:'استماع',n:'تمييز 13/30 و14/40 وغيرها',gen:qTeen},
+{id:'lis-99',g:'استماع',n:'استماع وكتابة 0–99',gen:function(){return qLis(0,99);}},
+{id:'lis-h',g:'استماع',n:'استماع وكتابة 100–9,999',gen:function(){return qLis(100,9999);}},
+{id:'ord-w',g:'الترتيبية',n:'ترتيبي بالكلمات وبالاختصار',gen:qOrd},
+{id:'p-year',g:'أنماط خاصة',n:'سنوات ووقت ومال وهاتف',cats:['year','time','money','phone']},
+{id:'p-dec',g:'أنماط خاصة',n:'كسور وعشرية ونسب',cats:['dec','frac']},
+{id:'p-math',g:'أنماط خاصة',n:'لغة العمليات الحسابية',cats:['math']},
+{id:'p-mult',g:'أنماط خاصة',n:'مضاعفات وكميات وبادئات',cats:['mult']},
+{id:'p-spell',g:'أنماط خاصة',n:'الإملاء الصحيح للأرقام',cats:['spell']},
+{id:'p-rule',g:'أنماط خاصة',n:'قواعد وأخطاء شائعة',cats:['rule']},
+{id:'lis-phone',g:'استماع للسفر والدراسة',n:'أرقام الهاتف',gen:qPhone},
+{id:'lis-price',g:'استماع للسفر والدراسة',n:'الأسعار والمبالغ',gen:qPrice},
+{id:'lis-time',g:'استماع للسفر والدراسة',n:'الساعة والمواعيد',gen:qTimeL},
+{id:'lis-year',g:'استماع للسفر والدراسة',n:'السنوات',gen:qYearL},
+{id:'lis-dec',g:'استماع للسفر والدراسة',n:'الأعداد العشرية',gen:qDecL},
+{id:'lis-ielts',g:'IELTS و TOEFL',n:'جمل استماع بأسلوب IELTS',gen:qIelts},
+{id:'p-ielts',g:'IELTS و TOEFL',n:'صيغة الاختبارين والدرجات وTask 1',cats:['ielts']},
+{id:'p-age',g:'أنماط متقدمة',n:'العقود والأعمار والقرون',cats:['decade']},
+{id:'p-meas',g:'أنماط متقدمة',n:'القياسات والوحدات',cats:['meas']},
+{id:'p-range',g:'أنماط متقدمة',n:'السالب والتقريب والمدى',cats:['range']},
+{id:'p-travel',g:'أنماط متقدمة',n:'أرقام السفر',cats:['travel']},
+{id:'p-study',g:'أنماط متقدمة',n:'الدراسة في الخارج',cats:['study']},
+{id:'p-sci',g:'أنماط متقدمة',n:'العلوم والرياضيات',cats:['sci']},
+{id:'p-uk',g:'أنماط متقدمة',n:'بريطاني وأمريكي وكلام حقيقي',cats:['ukus']},
+{id:'review',g:'مراجعة',n:'مراجعة أخطائي',review:true},
+{id:'mix',g:'مراجعة',n:'خلط عشوائي من كل الدروس',gen:qMix}];
+
+var MIST=lsGet('nm_mist',[]);
+function qKey(q){return q.mode+'|'+q.prompt+'|'+(q.big||'')+'|'+q.answer;}
+function addMistake(q){var k=qKey(q);if(MIST.some(function(m){return qKey(m)===k;}))return;MIST.unshift(q);if(MIST.length>60)MIST.pop();lsSet('nm_mist',MIST);}
+function dropMistake(q){var k=qKey(q);MIST=MIST.filter(function(m){return qKey(m)!==k;});lsSet('nm_mist',MIST);}
+
+function uniq(gen,n){var out=[],seen={},t=0,q;while(out.length<n&&t<200){t++;q=gen();var k=qKey(q);if(seen[k])continue;seen[k]=1;out.push(q);}return out;}
+function buildList(d,n){
+if(d.review)return shuffle(MIST).slice(0,n);
+if(d.cats)return shuffle(BANK.filter(function(b){return d.cats.indexOf(b[0])>=0;})).slice(0,n).map(mcFrom);
+return uniq(d.gen,n);}
+var RUN=null,EXAM=null;
+function stats(){return lsGet('nm_stats',{});}
+function bestOf(id){var s=stats()[id];return s?s.best:0;}
+function statRow(name,b){return '<div class="stat"><span>'+esc(name)+'</span><b>'+b+'%</b><div class="meter'+(b>=90?' ok':'')+'"><i style="width:'+b+'%"></i></div></div>';}
+function renderProgress(){var m=0,h='';DRILLS.forEach(function(d){var b=bestOf(d.id);if(b>=90)m++;h+=statRow(d.n,b);});
+var ex=lsGet('nm_exam',null),ex2=lsGet('nm_exam2',null);
+$('#progress').innerHTML='<p><b>'+m+' من '+DRILLS.length+'</b> تمريناً متقن (90% فأكثر). أخطاء بانتظار المراجعة: <b>'+MIST.length+'</b>.</p>'+statRow('الاختبار الأساسي (أفضل نتيجة)',ex?ex.best:0)+statRow('الاختبار المتقدم (أفضل نتيجة)',ex2?ex2.best:0)+h;}
+
+function renderDrillMenu(){RUN=null;$('#drillRun').hidden=true;$('#drillMenu').hidden=false;var groups=[],g={};
+DRILLS.forEach(function(d){if(!g[d.g]){g[d.g]=[];groups.push(d.g);}g[d.g].push(d);});
+$('#drillGroups').innerHTML=groups.map(function(n){return '<div class="dgroup"><h3>'+esc(n)+'</h3><div class="dlist">'+g[n].map(function(d){var b=bestOf(d.id),sub=d.review?'عدد الأسئلة المحفوظة: '+MIST.length:'أفضل نتيجة: '+b+'%';return '<button class="drill" type="button" data-d="'+d.id+'"><b>'+esc(d.n)+'</b><small>'+sub+'</small><div class="meter'+(b>=90?' ok':'')+'"><i style="width:'+b+'%"></i></div></button>';}).join('')+'</div></div>';}).join('');}
+
+function newSess(title,list,o){return {title:title,list:list,i:0,score:0,wrong:[],id:o.id,exam:!!o.exam,answered:false};}
+function startDrill(id){var d=DRILLS.filter(function(x){return x.id===id;})[0];if(!d)return;var list=buildList(d,10);
+if(!list.length){toast('لا توجد أخطاء محفوظة للمراجعة. أحسنت!');return;}
+RUN=newSess(d.n,list,{id:id,review:!!d.review});RUN.review=!!d.review;$('#drillMenu').hidden=true;$('#drillRun').hidden=false;renderQ(RUN,$('#drillRun'));}
+function renderExamIntro(){EXAM=null;$('#examRun').hidden=true;$('#examIntro').hidden=false;var e=lsGet('nm_exam',null),e2=lsGet('nm_exam2',null);
+$('#examBest').innerHTML='الأساسي: '+(e?'أفضل نتيجة '+e.best+'%، آخر محاولة '+e.last+'%.':'لم تدخله بعد.')+'<br>المتقدم: '+(e2?'أفضل نتيجة '+e2.best+'%، آخر محاولة '+e2.last+'%.':'لم تدخله بعد.');}
+function startExam(kind){kind=kind==='adv'?'adv':'basic';var l=[],i;
+if(kind==='basic'){
+[[0,99],[0,99],[0,99],[100,999],[100,999],[100,999],[1000,999999],[1000,999999],[1000000,999999999],[1000000,999999999]].forEach(function(r){l.push(qN2W(r[0],r[1]));});
+[[0,99],[0,99],[100,999],[100,999],[100,999],[1000,999999],[1000,999999],[1000000,99999999]].forEach(function(r){l.push(qW2N(r[0],r[1]));});
+l.push(qLis(0,99),qLis(0,99),qTeen(),qTeen(),qLis(100,9999),qLis(100,9999));
+for(i=0;i<6;i++)l.push(qOrd());
+['year','time','money','phone','dec','frac','math','mult','spell','rule'].forEach(function(c){l.push(qBank([c]));});
+}else{
+l.push(qPhone(),qPhone(),qPrice(),qPrice(),qPrice(),qTimeL(),qTimeL(),qTimeL(),qYearL(),qYearL(),qDecL(),qDecL());
+for(i=0;i<6;i++)l.push(qIelts());
+[['decade',2],['meas',3],['range',3],['travel',3],['study',3],['ielts',3],['sci',3],['ukus',2]].forEach(function(p){l=l.concat(pickBank(p[0],p[1]));});
+}
+EXAM=newSess(kind==='adv'?'الاختبار المتقدم':'الاختبار الأساسي',shuffle(l),{exam:true});EXAM.kind=kind;EXAM.key=kind==='adv'?'nm_exam2':'nm_exam';$('#examIntro').hidden=true;$('#examRun').hidden=false;renderQ(EXAM,$('#examRun'));}
+
+function normTime(x){x=latin(x).toLowerCase().replace(/[^0-9:.]/g,'').replace('.',':');var p=x.split(':');if(p.length<2)return x;return (+p[0])+':'+(p[1].length<2?'0'+p[1]:p[1]);}
+function isRight(q,v){if(q.mode==='price')return parseFloat(latin(v).replace(/[^0-9.]/g,''))===parseFloat(q.answer);if(q.mode==='time')return normTime(v)===q.answer;if(q.mode==='words')return norm(v)===norm(q.answer);if(q.mode==='digits')return normDigits(v)===q.answer;if(q.mode==='raw')return latin(v).toLowerCase().replace(/\s/g,'')===q.answer.toLowerCase();return String(v)===q.answer;}
+function shown(q){return (q.mode==='digits'&&!q.raw)?fmt(+q.answer):q.answer;}
+function renderQ(S,host){var q=S.list[S.i],n=S.list.length,h='';S.answered=false;
+h+='<div class="quiz"><div class="qhead"><span>'+esc(S.title)+'</span><span>'+(S.i+1)+' / '+n+'</span></div><div class="meter"><i style="width:'+Math.round(S.i/n*100)+'%"></i></div>';
+h+='<p class="qprompt">'+esc(q.prompt)+'</p>';
+if(q.big)h+='<div class="qbig">'+esc(q.big)+'</div>';
+if(q.listen){h+='<div class="row" style="justify-content:center;margin:.75rem 0"><button class="btn" type="button" data-act="play">استمع</button><button class="btn ghost" type="button" data-act="slow">أبطأ</button><button class="btn ghost" type="button" data-act="fast">أسرع</button><button class="btn ghost" type="button" data-act="acc">'+accLabel()+'</button></div>';if(!HAS_SPEECH)h+='<p class="lead">لا يوجد صوت في هذا المتصفح. الرقم المنطوق: <span class="en">'+esc(q.say)+'</span></p>';}
+if(q.mode==='mc'){h+='<div class="opts">'+q.options.map(function(o,k){var ar=/[\u0600-\u06FF]/.test(o);return '<button type="button" class="opt" data-o="'+k+'"'+(ar?' style="direction:rtl;text-align:right;font-family:var(--f-ar)"':'')+'>'+esc(o)+'</button>';}).join('')+'</div>';}
+else{h+='<input class="qin" id="qa" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="'+(q.mode==='digits'||q.mode==='price'||q.mode==='time'?'decimal':'text')+'" aria-label="إجابتك"><div class="row" style="margin-top:.75rem"><button class="btn" type="button" data-act="check">'+(S.exam?'التالي':'تحقق')+'</button></div>';}
+h+='<div id="fb" aria-live="polite"></div></div>';host.innerHTML=h;
+var inp=$('#qa',host);if(inp){inp.focus();inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();submit(S,host,inp.value);}});}
+if(q.listen&&HAS_SPEECH)setTimeout(function(){speak(q.say);},250);}
+
+function submit(S,host,val){if(S.answered)return;var q=S.list[S.i];if(q.mode!=='mc'&&!String(val).trim()){toast('اكتب إجابتك أولاً');return;}
+var ok=isRight(q,val);S.answered=true;if(ok){S.score++;if(S.review)dropMistake(q);}else{S.wrong.push({q:q,val:val});addMistake(q);}
+if(S.exam){S.i++;if(S.i>=S.list.length)finish(S,host);else renderQ(S,host);return;}
+$$('.opt',host).forEach(function(b,k){b.disabled=true;if(q.options[k]===q.answer)b.classList.add('right');else if(q.options[k]===val)b.classList.add('wrong');});
+var qa=$('#qa',host);if(qa)qa.disabled=true;var chk=$('[data-act="check"]',host);if(chk)chk.hidden=true;
+var last=S.i===S.list.length-1;
+$('#fb',host).innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'صحيح':'غير صحيح')+'</b>'+(ok?'':'<div>الإجابة الصحيحة: <span class="en">'+esc(shown(q))+'</span></div>')+(q.note?'<div>'+esc(q.note)+'</div>':'')+'</div><div class="row" style="margin-top:.75rem">'+(q.say?'<button class="btn ghost" type="button" data-act="play">استمع</button>':'')+'<button class="btn" type="button" data-act="next" id="nx">'+(last?'عرض النتيجة':'السؤال التالي')+'</button></div>';
+var nx=$('#nx',host);if(nx)nx.focus();}
+
+function finish(S,host){var n=S.list.length,pct=Math.round(S.score/n*100),h='';
+if(S.exam){var ek=S.key||'nm_exam',e=lsGet(ek,null)||{best:0};lsSet(ek,{best:Math.max(e.best,pct),last:pct});}
+else{var st=stats();st[S.id]={best:Math.max(st[S.id]?st[S.id].best:0,pct)};lsSet('nm_stats',st);}
+var pass=pct>=90;
+h+='<div class="quiz"><h2>'+(S.exam?'نتيجة '+S.title:'نتيجة التمرين')+'</h2><div class="qbig">'+S.score+' / '+n+' ('+pct+'%)</div>';
+h+='<div class="fb '+(pass?'ok':'no')+'"><b>'+(pass?(S.exam?(S.kind==='adv'?'نجحت. أرقامك جاهزة للسفر والدراسة وIELTS وTOEFL والعلوم بإذن الله.':'نجحت. أتقنت الأساس بإذن الله، انتقل إلى الدروس 10–17 والاختبار المتقدم.'):'متقن. انتقل إلى التمرين التالي.'):'تحتاج إلى مراجعة. راجع الأخطاء أدناه ثم أعد المحاولة.')+'</b></div>';
+if(S.wrong.length){h+='<h3>أخطاؤك</h3><div class="tbl"><table><tr><th>السؤال</th><th>إجابتك</th><th>الصحيح</th></tr>'+S.wrong.map(function(w){return '<tr><td>'+esc(w.q.big||w.q.prompt)+'</td><td class="en">'+esc(w.val||'—')+'</td><td class="en">'+esc(shown(w.q))+'</td></tr>';}).join('')+'</table></div>';}
+h+='<div class="row" style="margin-top:1rem"><button class="btn" type="button" data-act="again">'+(S.exam?'أعد الاختبار':'أعد التمرين')+'</button><button class="btn ghost" type="button" data-act="menu">'+(S.exam?'عودة':'قائمة التمارين')+'</button></div></div>';
+host.innerHTML=h;window.scrollTo(0,0);}
+
+function bindQuiz(host,getS){host.addEventListener('click',function(e){var S=getS();if(!S)return;
+var o=e.target.closest('[data-o]');if(o){submit(S,host,S.list[S.i].options[+o.dataset.o]);return;}
+var a=e.target.closest('[data-act]');if(!a)return;var act=a.dataset.act,q=S.list[S.i];
+if(act==='play'&&q)speak(q.say);
+else if(act==='slow'&&q)speak(q.say,'slow');
+else if(act==='fast'&&q)speak(q.say,'fast');
+else if(act==='acc'){setAcc(ACC==='en-US'?'en-GB':'en-US');a.textContent=accLabel();if(q)speak(q.say);}
+else if(act==='check')submit(S,host,($('#qa',host)||{}).value||'');
+else if(act==='next'){S.i++;if(S.i>=S.list.length)finish(S,host);else renderQ(S,host);}
+else if(act==='again'){if(S.exam)startExam(S.kind);else startDrill(S.id);}
+else if(act==='menu'){if(S.exam)renderExamIntro();else renderDrillMenu();}});}
+
+renderGrids();bindTools();bindPager();
+bindQuiz($('#drillRun'),function(){return RUN;});bindQuiz($('#examRun'),function(){return EXAM;});
+$('#drillGroups').addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b)startDrill(b.dataset.d);});
+$('#examStart').addEventListener('click',function(){startExam('basic');});
+$('#examStart2').addEventListener('click',function(){startExam('adv');});
+route();
+
+</script>
+
+</body>
+</html>
